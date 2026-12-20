@@ -108,3 +108,9 @@ form label input,form label select,form label textarea{margin-top:8px;font-weigh
 @media(max-width:790px){.page-intro{align-items:stretch}.mode-card{flex-basis:170px}.workspace-grid{grid-template-columns:1fr}.records-panel{position:static}.saved-list{max-height:260px}.unlock-controls{flex-wrap:wrap}.unlock-controls button{width:100%}}
 @media(max-width:560px){.page-shell{padding:0 14px 42px}.field-header{padding:10px 14px}.field-brand img{width:44px;height:44px}.field-brand strong{font-size:19px}.field-brand small{font-size:9px}.header-link{display:none}.page-intro{flex-direction:column;padding:27px 0 18px;gap:16px}.page-intro h1{font-size:38px}.mode-card{flex-basis:auto;padding:17px;gap:4px}.setup-card{padding:14px}.setup-mark{display:none}.unlock-card{padding:20px;margin:25px 0}.command-bar{gap:12px}.command-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.command-actions>*{width:100%;padding-inline:7px;font-size:11px}.entry-panel{padding:17px}.form-grid{grid-template-columns:1fr}.entry-heading h2{font-size:22px}.entry-buttons{width:100%}.entry-buttons>*{flex:1 1 125px}.map-toolbar{flex-wrap:wrap}.gps-button{flex:1}.test-strip{font-size:10px}.field-footer{padding:22px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Installed iPhone safe-area padding (Dynamic Island/notch and home indicator). */
+@supports(padding: env(safe-area-inset-top)) {
+ .field-header{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+ .field-footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+}
