@@ -5,8 +5,8 @@
   <meta name="theme-color" content="#062f39"><title>Staff submissions & approval | TRACC Hatchery</title>
   <link rel="icon" href="./assets/tracc-logo.webp" type="image/png">
   <script src="./assets/theme-boot.js"></script>
-  <link rel="stylesheet" href="./assets/styles.css">
-  <script type="module" src="./assets/admin.js"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=staff-attention-v13">
+  <script type="module" src="./assets/admin.js?v=staff-attention-v13"></script>
 </head>
 <body class="admin-page">
 <div class="test-mode-strip" role="status"><strong>FIELD-TEST DEMO · FICTIONAL DATA ONLY</strong><span>No real staff login, no shared database, no confidential data.</span><a href="./testing.html">Testing guide</a></div>
@@ -42,10 +42,15 @@
     <div class="workflow-strip" aria-label="Approval workflow"><span><b>1</b> Warden submits a new nest or milestone</span><span><b>2</b> Administrator reviews</span><span><b>3</b> Approved record appears publicly</span></div>
     <div class="editor-grid">
       <aside class="admin-list-panel">
-        <div class="panel-heading"><h2>Approved nests</h2><button type="button" class="small-add" id="newNest">+ New</button> <button type="button" id="resetDemo" class="btn btn-outline" title="Erase fictional demo changes saved on this browser">Reset demo data</button></div>
-        <label class="search-wrap"><span class="sr-only">Search published nests</span><input id="adminSearch" type="search" placeholder="Search nest ID…"></label>
-        <div id="adminNestList" class="admin-nest-list"></div>
-        <p class="staff-helper">Choose an approved nest to submit an emergence, release, or excavation milestone. Administrators can also propose corrections. Previously approved information stays unchanged until review.</p>
+        <div class="panel-heading staff-nest-heading"><h2>Nest records</h2><div class="staff-nest-actions"><button type="button" class="small-add" id="newNest">+ New</button><button type="button" id="resetDemo" class="btn btn-outline" title="Erase fictional demo changes saved on this browser">Reset demo data</button></div></div>
+        <div class="staff-list-tabs" role="group" aria-label="Choose nest record list">
+          <button type="button" class="staff-list-tab is-active" id="attentionTab" aria-pressed="true"><span aria-hidden="true">◷</span> Needs Attention <strong id="attentionCount">0</strong></button>
+          <button type="button" class="staff-list-tab" id="allApprovedTab" aria-pressed="false">All Approved <strong id="allApprovedCount">0</strong></button>
+        </div>
+        <div class="attention-summary" id="attentionSummary" role="status" aria-live="polite">Checking nesting updates…</div>
+        <label class="search-wrap staff-nest-search"><span class="sr-only">Search approved nests by ID, species, sector or year</span><input id="adminSearch" type="search" placeholder="Search ID, species, sector…"></label>
+        <div id="adminNestList" class="admin-nest-list" aria-live="polite"></div>
+        <p class="staff-helper" id="nestListHelp">Nests in the 50+ day emergence window or awaiting excavation appear here. Select one to record an update.</p>
       </aside>
       <section class="admin-form-panel">
         <div class="panel-heading"><h2 id="formTitle">New nest submission</h2><span class="field-tag">* Required</span></div>

@@ -625,3 +625,40 @@ html[data-theme="dark"] .trend-point:is(:hover,:focus,.trend-point-active) .seri
   fill:#c8f1aa;stroke:#ecfff0;
 }
 @media(prefers-reduced-motion:reduce){.trend-point .series-dot{transition:none}}
+
+/* Staff portal V13: age-based update queue, light/dark and phone friendly */
+.admin-list-panel .staff-nest-heading{align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.staff-nest-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.staff-nest-actions .btn{padding:8px 11px;min-width:0;font-size:11px}
+.staff-list-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#e7f1ec;border:1px solid #c8ded2;border-radius:12px}
+.staff-list-tab{border:0;border-radius:9px;background:transparent;color:#54746a;padding:11px 6px;font-size:11px;font-weight:800;line-height:1.3;font-family:inherit;cursor:pointer;text-align:center;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.staff-list-tab strong{font-size:11px;padding:3px 7px;border-radius:999px;background:#c9e3d5;color:#215344}
+.staff-list-tab.is-active{background:#fffefa;color:#155f56;box-shadow:0 3px 9px #082c2918}
+.staff-list-tab.is-active strong{background:#146a60;color:white}
+.staff-list-tab:focus-visible,.admin-nest-row:focus-visible{outline:3px solid #e7ad56;outline-offset:2px}
+.attention-summary{font-size:11px;font-weight:700;color:#755622;background:#fff6e5;border:1px solid #e9d7ac;border-radius:10px;padding:11px 12px;margin-top:10px;line-height:1.55}
+.staff-nest-search{margin-top:13px}
+.staff-nest-main{min-width:0;flex:1}
+.staff-nest-main strong{overflow-wrap:anywhere}
+.staff-nest-main span{display:block;line-height:1.35;margin-top:4px}
+.admin-nest-row{gap:8px;min-width:0}
+.admin-nest-row .staff-nest-state{display:inline-block;flex-shrink:0;white-space:normal;text-align:right;font-size:10px;font-weight:850;line-height:1.35;max-width:110px}
+.staff-nest-state.attention-overdue{color:#a15a36}
+.staff-nest-state.attention-soon{color:#a07323}
+.staff-nest-state.attention-excavation{color:#2b7971}
+.staff-nest-state.attention-pending{color:#785cb1}
+.staff-nest-state.attention-complete{color:#648678}
+.staff-list-empty{font-size:12px;line-height:1.6;padding:20px 10px;color:#5d7c70}
+html[data-theme="dark"] .staff-list-tabs{background:#102e35;border-color:#476568}
+html[data-theme="dark"] .staff-list-tab{color:#bed2c9}
+html[data-theme="dark"] .staff-list-tab strong{background:#345a56;color:#d8eee2}
+html[data-theme="dark"] .staff-list-tab.is-active{background:#27504e;color:#f2fbef}
+html[data-theme="dark"] .staff-list-tab.is-active strong{background:#91d4b0;color:#103c35}
+html[data-theme="dark"] .attention-summary{background:#493b29;border-color:#7a6141;color:#ffe4a8}
+html[data-theme="dark"] .staff-nest-state.attention-overdue{color:#ffc49c}
+html[data-theme="dark"] .staff-nest-state.attention-soon{color:#f1d792}
+html[data-theme="dark"] .staff-nest-state.attention-excavation{color:#9ce5d8}
+html[data-theme="dark"] .staff-nest-state.attention-pending{color:#d5bbff}
+html[data-theme="dark"] .staff-nest-state.attention-complete{color:#aaccc2}
+html[data-theme="dark"] .staff-list-empty{color:#b2d0c7}
+@media(max-width:740px){.staff-list-tabs{max-width:100%}.admin-list-panel .staff-nest-heading{gap:9px}.staff-nest-actions{width:100%}.admin-nest-list{max-height:420px}}

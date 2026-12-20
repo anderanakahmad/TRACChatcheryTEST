@@ -2,6 +2,7 @@ import { downloadXlsx } from './xlsx-export.js';
 import {checkMilestone,applyMilestone,canSubmitType,canSeeProtected,calculateRelease,validateExcavation} from './workflow.js';
 import {saveEncryptedDraft,readEncryptedDraft,clearEncryptedDraft,hasEncryptedDraft} from './encrypted-drafts.js';
 import { SITE } from './config.js';
+import { daysSinceRelocation } from './phase.js';
 import {readDemoStore,writeDemoStore,clearDemoStore} from './demo-store.js';
 import {initThemeToggle} from './theme.js';
 import { isLive, isDemo, loadApprovedStaffNests, loadSubmissions, loadResearch, signIn,
@@ -111,7 +112,8 @@ function showMilestone(id) {
   $('milestoneForm').hidden=false;$('milestoneForm').reset();
   $('milestoneForm').elements.namedItem('status').value=n.status;
   $('milestoneNestTitle').textContent=`Nest ${n.id} · ${n.species}`;
-  $('milestoneContext').textContent=`Relocated ${n.date_relocated} · ${n.egg_count} eggs · Latest approved status: ${n.status}. Wardens can submit observations but cannot edit original relocation data.`;
+  const attention=nestAttention(n);
+  $('milestoneContext').textContent=`Relocated ${n.date_relocated} · ${n.egg_count} eggs · Latest approved status: ${n.status}.${attention?' '+attention.label+(attention.days===null?'':` (day ${attention.days})`)+'.':''} Enter the observed milestone below; age does not confirm emergence. Approved relocation details cannot be changed here.`;
   $('formTitle').textContent=`New milestone · ${n.id}`;
   document.querySelectorAll('.admin-nest-row').forEach(e=>e.classList.toggle('active',e.dataset.id===id));
   if(matchMedia('(max-width:700px)').matches)$('milestoneForm').scrollIntoView({behavior:'smooth',block:'start'});
@@ -303,19 +305,68 @@ function downloadJSON(obj,name) {
   const href=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=href;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(href),1000);
 }
+
+/* Time-based flags request follow-up; they never establish observed emergence. */
+let approvedView='attention';
+function nestAttention(nest,today=new Date()){
+  if(nest?.status==='excavated')return null;
+  const days=daysSinceRelocation(nest,today);
+  if(nest?.status==='emerged')return {type:'excavation',priority:1,days,label:'Needs excavation'};
+  if(nest?.status!=='incubating'||days===null||days<50)return null;
+  return days>60?{type:'overdue',priority:0,days,label:'Emergence update overdue'}:{type:'soon',priority:2,days,label:'Emergence window'};
+}
+function updatePendingFor(id){
+  return submissions.some(s=>s.nest_id===id && s.submission_type==='milestone' && s.review_state==='pending');
+}
+function setApprovedView(view){approvedView=view==='all'?'all':'attention';renderApproved();}
+
 function renderApproved() {
   const query=$('adminSearch').value.trim().toLowerCase();
-  const shown=approved.filter(x=>`${x.id} ${x.species} ${x.season}`.toLowerCase().includes(query))
-    .sort((a,b)=>safeText(b.date_relocated).localeCompare(safeText(a.date_relocated)));
-  $('adminNestList').replaceChildren();
-  for(const nest of shown) {
+  const records=approved.map(nest=>({nest,flag:nestAttention(nest),pending:updatePendingFor(nest.id)}));
+  const pending=records.filter(r=>r.flag && r.pending);
+  const actionable=records.filter(r=>r.flag && !r.pending);
+  $('attentionCount').textContent=String(actionable.length);
+  $('allApprovedCount').textContent=String(approved.length);
+  for(const [name,active] of [['attentionTab',approvedView==='attention'],['allApprovedTab',approvedView==='all']]){
+    const el=$(name);el.classList.toggle('is-active',active);el.setAttribute('aria-pressed',String(active));
+  }
+  $('attentionSummary').hidden=approvedView!=='attention';
+  if(approvedView==='attention'){
+    const num=type=>actionable.filter(r=>r.flag.type===type).length;
+    $('attentionSummary').textContent=`${num('overdue')} overdue · ${num('excavation')} awaiting excavation · ${num('soon')} in emergence window${pending.length?' · '+pending.length+' pending admin review':''}`;
+    $('nestListHelp').textContent='Shows incubating nests from day 50 and emerged nests awaiting excavation. Submitted milestone requests move to the administrator review queue until approved. Age does not confirm emergence.';
+  }else{
+    $('nestListHelp').textContent='Browse all approved nests. Administrators can propose corrections here; switch to Needs Attention to open a milestone directly. Warden selections always open milestones.';
+  }
+  const rows=(approvedView==='attention'?actionable:records).filter(({nest})=>
+    `${nest.id} ${nest.species} ${nest.season} ${nest.island_sector_found||''}`.toLowerCase().includes(query));
+  if(approvedView==='attention')rows.sort((a,b)=>a.flag.priority-b.flag.priority||(b.flag.days??-1)-(a.flag.days??-1)||a.nest.id.localeCompare(b.nest.id));
+  else rows.sort((a,b)=>safeText(b.nest.date_relocated).localeCompare(safeText(a.nest.date_relocated)));
+  const list=$('adminNestList');list.replaceChildren();
+  for(const {nest,flag,pending:isPending} of rows){
     const button=document.createElement('button');button.type='button';button.className='admin-nest-row';button.dataset.id=nest.id;
     if(nest.id===selectedId)button.classList.add('active');
-    const info=document.createElement('div'),bold=document.createElement('strong'),sub=document.createElement('span'),status=document.createElement('span');
-    bold.textContent=nest.id;sub.textContent=`${nest.species} · ${nest.season}`;status.textContent='✓ Approved';
-    info.append(bold,sub);button.append(info,status);button.addEventListener('click',()=>selectApproved(nest.id));$('adminNestList').append(button);
+    if(flag)button.classList.add('attention-nest-row');
+    const info=document.createElement('div');info.className='staff-nest-main';
+    const strong=document.createElement('strong'),sub=document.createElement('span');
+    strong.textContent=nest.id;sub.textContent=`${nest.species} · ${nest.island_sector_found||nest.season}`;
+    info.append(strong,sub);
+    const status=document.createElement('span');status.className='staff-nest-state';
+    if(isPending){status.classList.add('attention-pending');status.textContent='Pending review';}
+    else if(flag){
+      status.classList.add('attention-'+flag.type);
+      status.textContent=flag.days===null?flag.label:`Day ${flag.days} · ${flag.type==='overdue'?'Overdue':flag.type==='soon'?'Soon':'Excavate'}`;
+      button.title=flag.label+(flag.days===null?'':` — day ${flag.days} since relocation`);
+    }else{status.classList.add('attention-complete');status.textContent='✓ Approved';}
+    button.append(info,status);
+    button.addEventListener('click',()=>approvedView==='attention'?showMilestone(nest.id):selectApproved(nest.id));
+    list.append(button);
   }
-  if(!shown.length){const p=document.createElement('p');p.className='staff-helper';p.textContent='No approved nests match your search.';$('adminNestList').append(p);}
+  if(!rows.length){
+    const empty=document.createElement('p');empty.className='staff-list-empty';
+    empty.textContent=approvedView==='attention'?(query?'No attention records match your search.':'No unreported nests currently need a 50+ day update or excavation.'):'No approved nests match your search.';
+    list.append(empty);
+  }
 }
 function makeButton(label,clazz,fn){const b=document.createElement('button');b.type='button';b.className=clazz;b.textContent=label;b.addEventListener('click',fn);return b;}
 function makeReviewCard(s) {
@@ -353,6 +404,7 @@ function renderReview() {
     : 'Your requests are awaiting administrator review. Only administrators can approve or reject submissions.';
   for(const s of [...submissions].filter(s=>canReview()||s.submitted_by==='local-warden').sort((a,b)=>safeText(b.submitted_at).localeCompare(safeText(a.submitted_at))))list.append(makeReviewCard(s));
   if(!submissions.length){const p=document.createElement('p');p.className='staff-helper';p.textContent='No submissions yet.';list.append(p);}
+  renderApproved();
 }
 async function reload() {
   approved=await loadApprovedStaffNests();
@@ -518,6 +570,8 @@ function bind() {
   $('addMetadata').addEventListener('click',()=>{try{addMetadataRow();}catch(e){notice(e.message,true);}});
   form.elements.namedItem('date_relocated').addEventListener('change',syncCalendarSeason);
   for(const key of ['healthy_hatchlings','deformed_hatchlings','excavation_hatchlings'])form.elements.namedItem(key).addEventListener('input',updateReleased);
+  $('attentionTab').addEventListener('click',()=>setApprovedView('attention'));
+  $('allApprovedTab').addEventListener('click',()=>setApprovedView('all'));
   $('adminSearch').addEventListener('input',renderApproved);form.addEventListener('submit',submit);
   $('importButton').addEventListener('click',()=>$('importInput').click());$('importInput').addEventListener('change',importRequest);
   $('exportButton').addEventListener('click',exportApproved);
