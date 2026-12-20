@@ -1,0 +1,21 @@
+{
+  "id": "./field.html",
+  "name": "TRACC Warden Field Portal",
+  "short_name": "TRACC Patrol",
+  "description": "Offline fictional-data field testing for sea turtle nest patrols on Pom Pom Island.",
+  "start_url": "./field.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ecf5f0",
+  "theme_color": "#063b48",
+  "orientation": "any",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./assets/illustrations/tracc-main-turtle.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
