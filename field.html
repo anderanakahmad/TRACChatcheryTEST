@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#063b48"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TRACC Patrol">
+<meta name="description" content="TRACC fictional-data offline night patrol field test.">
+<title>TRACC · Offline Warden Patrol (Field Test)</title>
+<link rel="manifest" href="./field.webmanifest">
+<link rel="icon" type="image/webp" href="./assets/illustrations/tracc-main-turtle.webp">
+<link rel="apple-touch-icon" href="./assets/illustrations/tracc-main-turtle.webp">
+<link rel="stylesheet" href="./assets/field.css?v=patrol-v1">
+<script type="module" src="./assets/field-app.js?v=patrol-v1"></script>
+</head>
+<body>
+<div class="test-strip" role="status"><strong>FIELD-TEST ONLY · FICTIONAL DATA</strong><span>Device-local prototype. No accounts, cross-device sync or administrator submission yet. Do not enter real nesting coordinates.</span></div>
+<header class="field-header">
+  <a href="./admin.html" class="field-brand" aria-label="Back to TRACC staff portal"><img src="./assets/illustrations/tracc-main-turtle.webp" alt=""><span><strong>TRACC</strong><small>WARDEN FIELD PORTAL</small></span></a>
+  <div class="header-actions"><span id="networkBadge" class="network-badge">Checking device…</span><a href="./admin.html" class="header-link">Staff portal ↗</a></div>
+</header>
+<main class="page-shell">
+  <section class="page-intro">
+    <div><p class="eyebrow">POM POM ISLAND · NIGHT PATROL</p><h1>Record the nest.<br><em>Protect the journey.</em></h1><p>Save multiple nesting records on your phone, even during a no-signal patrol. The map is stored for offline reference, and device GPS can fill precise coordinates when available.</p></div>
+    <div class="mode-card"><span>✦ FIELD TEST V1</span><strong>Android + iPhone / iPad</strong><small>Install while online before going on patrol.</small></div>
+  </section>
+
+  <section class="setup-card" aria-label="Offline preparation">
+    <div><strong>Before heading to the beach</strong><p>Open this page online once and wait for <b id="cacheStatus">checking offline files…</b>. On iPhone use Safari → Share → Add to Home Screen; on Android use Chrome → Install app. Open the installed app once before leaving coverage.</p></div>
+    <span aria-hidden="true" class="setup-mark">☾</span>
+  </section>
+  <section class="unlock-card" id="unlockSection">
+    <div class="unlock-art" aria-hidden="true">🔒</div>
+    <div><h2>Unlock this device’s field vault</h2><p>Set a memorable passphrase of at least 12 characters. It encrypts your nest drafts and is never sent to a server. If lost, the stored drafts cannot be recovered without an existing encrypted backup and its passphrase.</p></div>
+    <form id="unlockForm"><label for="vaultPass">Vault passphrase</label><div class="unlock-controls"><input type="password" id="vaultPass" minlength="12" autocomplete="off" required placeholder="12+ character private passphrase"><button class="primary" type="submit">Unlock field records</button></div></form>
+    <div class="notice" id="unlockNotice" role="status" aria-live="polite"></div>
+    <details class="install-notes"><summary>Offline and device-safety notes</summary><p>Storage is specific to this browser or installed app. On Apple devices, the Home Screen app may have separate storage from Safari. Do not uninstall or clear app data before exporting a backup. GPS can fail without an accurate device fix; always check accuracy and record the island sector.</p></details>
+  </section>
+
+  <section id="workspace" hidden>
+    <div class="command-bar">
+      <div><h2>Patrol records</h2><p id="recordCount">No records yet</p></div>
+      <div class="command-actions">
+        <button type="button" class="primary" id="newRecord">+ New nest</button>
+        <button type="button" class="secondary" id="backupButton">Encrypted backup ↓</button>
+        <label class="secondary file-button">Restore backup <input id="importBackup" type="file" accept=".json,application/json"></label>
+        <button type="button" class="quiet" id="lockButton">Lock</button>
+      </div>
+    </div>
+    <div class="workspace-grid">
+      <aside class="records-panel" aria-labelledby="savedHeading">
+        <div class="panel-heading"><div><h3 id="savedHeading">Saved this device</h3><small>Each nest is saved separately.</small></div><span id="countBadge">0</span></div>
+        <div id="savedList" class="saved-list" aria-live="polite"></div>
+        <p class="panel-note">READY means checked on this device, <strong>not</strong> submitted to a server. Multi-device sync and administrator review will be added after secure backend setup.</p>
+      </aside>
+      <section class="entry-panel" aria-labelledby="entryTitle">
+        <div class="entry-heading"><div><span class="eyebrow">LOCAL NEST RECORD</span><h2 id="entryTitle">New nesting record</h2></div><span id="recordState" class="draft-badge">DRAFT</span></div>
+        <form id="fieldForm" autocomplete="off" novalidate>
+          <fieldset><legend>01 · Nest discovery and relocation</legend>
+            <div class="form-grid">
+              <label>Public nest ID <span class="required">*</span><input name="nestId" maxlength="40" placeholder="e.g. DEMO-2026-057" spellcheck="false"></label>
+              <label>Species <span class="required">*</span><select name="species"><option value="Green turtle">Green turtle</option><option value="Hawksbill turtle">Hawksbill turtle</option><option value="Olive ridley turtle">Olive ridley turtle</option><option value="Other / unconfirmed">Other / unconfirmed</option></select></label>
+              <label>Found on (local date/time)<input name="foundAt" type="datetime-local"></label>
+              <label>Relocated on <span class="required">*</span><input name="relocationDate" type="date"></label>
+              <label>Eggs relocated <span class="required">*</span><input name="eggCount" min="0" step="1" inputmode="numeric" type="number" placeholder="Transferred to hatchery"></label>
+              <label>Broken eggs (staff only)<input name="brokenEggs" min="0" step="1" inputmode="numeric" type="number"></label>
+              <label>Deformed eggs (staff only)<input name="deformedEggs" min="0" step="1" inputmode="numeric" type="number"></label>
+              <label>Hatchery placement reference<input name="hatcheryPlacement" maxlength="100" placeholder="Nest position in relocated hatchery"></label>
+            </div>
+            <p class="help">Broken and deformed eggs are not included in the relocated-egg count.</p>
+          </fieldset>
+          <fieldset><legend>02 · Original nesting location <small>staff-only</small></legend>
+            <p class="help">The map below is a <strong>sector reference, not yet a calibrated GPS basemap</strong>. Tap to leave a visual reference marker; use device GPS or manual coordinates for accurate latitude/longitude. Automatically assigning GPS coordinates from a map tap will be enabled only after georeferencing is verified.</p>
+            <div class="map-panel">
+              <div class="map-toolbar"><span>Pom Pom Island sector reference</span><button id="gpsButton" type="button" class="gps-button">◎ Capture my GPS</button></div>
+              <div class="map-viewport" id="mapViewport" role="button" tabindex="0" aria-label="Tap to mark a reference location on the island sector image. This is not a calibrated GPS point."><img src="./assets/pom-pom-sector-map.jpg" alt="TRACC Pom Pom Island nesting sectors reference map" draggable="false"><span id="mapPin" class="map-pin" hidden aria-hidden="true">📍</span></div>
+              <p class="map-caption" id="mapFeedback">Map stored for offline use. Tap for a visual marker; GPS coordinates must come from the phone or manual entry.</p>
+            </div>
+            <div class="form-grid">
+              <label>Island sector <span class="required">*</span>
+                <select name="sector" id="sector"><option value="">Select sector</option><option>A1</option><option>A2</option><option>A3</option><option>B1</option><option>B2</option><option>B3</option><option>C1</option><option>C2</option><option>C3</option><option>D1</option><option>D2</option><option>D3</option><option>E</option><option>F1</option><option>F2</option><option>F3</option><option>G1</option><option>G2</option></select>
+              </label>
+              <label>GPS latitude (WGS84)<input name="latitude" inputmode="decimal" type="number" min="-90" max="90" step="any" placeholder="From device or GPS logger"></label>
+              <label>GPS longitude (WGS84)<input name="longitude" inputmode="decimal" type="number" min="-180" max="180" step="any" placeholder="From device or GPS logger"></label>
+              <label>Reported accuracy (metres)<input name="accuracy" inputmode="decimal" type="number" min="0" step="any" placeholder="From phone GPS"></label>
+            </div>
+            <div id="gpsDetails" class="gps-details" role="status" aria-live="polite">Location source: not recorded.</div>
+          </fieldset>
+          <fieldset><legend>03 · Field notes</legend><label>Night patrol observations<textarea name="notes" rows="4" maxlength="2000" placeholder="Notes on nesting behaviour, field conditions or relocation. Staff-only in future production."></textarea></label></fieldset>
+          <div class="entry-bottom"><div><span id="saveStatus" role="status" aria-live="polite">Changes save encrypted to this device.</span><small>No automatic submission or public publishing.</small></div>
+            <div class="entry-buttons"><button id="deleteButton" class="danger" type="button">Delete draft</button><button id="saveButton" class="secondary" type="button">Save now</button><button id="readyButton" class="primary" type="button">Mark ready to review</button></div>
+          </div>
+        </form>
+      </section>
+    </div>
+  </section>
+</main>
+<footer class="field-footer"><span>TRACC · Tropical Research and Conservation Centre</span><span>Protected location data must never be uploaded to this public field-test repository.</span></footer>
+</body></html>
