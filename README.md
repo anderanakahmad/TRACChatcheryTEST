@@ -5,6 +5,7 @@
 ## Test pages
 
 - [Visitor portal](https://anderanakahmad.github.io/TRACChatcheryTEST/)
+- [Offline warden field PWA (fictional data only)](https://anderanakahmad.github.io/TRACChatcheryTEST/field.html)
 - [Warden form (simulated role)](https://anderanakahmad.github.io/TRACChatcheryTEST/admin.html?role=warden)
 - [Administrator review (simulated role)](https://anderanakahmad.github.io/TRACChatcheryTEST/admin.html)
 - [Field test guide](https://anderanakahmad.github.io/TRACChatcheryTEST/testing.html)
@@ -17,7 +18,7 @@
 4. Refresh the visitor portal in the same browser. The approved fictional nest should appear.
 5. **Different phones do not share local demo data.** For testing a warden-to-admin handoff on different devices, send the downloaded request JSON file privately to the admin; the admin imports it and simulates approval in their browser. Other visitors still cannot see that approval automatically.
 
-On GitHub Pages, `assets/config.js` currently uses `DATA_SOURCE: 'demo'`. The six example nests are read from `data/demo-nests.json`. Local browser submissions are held in `localStorage`; they are not sent to GitHub or any backend.
+On GitHub Pages, `assets/config.js` currently uses `DATA_SOURCE: 'demo'`. The 56 fictional example nests are read from `data/demo-nests.json`. Local browser submissions are held in `localStorage`; they are not sent to GitHub or any backend.
 
 For a *manual* shared public demonstration without a live database, an administrator would need to export **approved public-only** JSON, commit it as `data/nests.json`, and change `DATA_SOURCE` to `json`. **Never put review-request files, unpublished fields, staff-only data or protected research data in this public GitHub repository.**
 
@@ -32,3 +33,13 @@ See `testing.html` or `docs/FIELD_TEST_CHECKLIST.md` for the testing checklist.
 ## Excavation outcomes (field-test update)
 
 The seven categories are Hatchlings (live recovered and released), Undeveloped, Stage 1, Stage 2, Stage 3, Dead Turtle (dead hatchlings found in the nest), Unsure. Count dead embryos still in eggs by stage. Counts are separate from relocation egg counts. Total released = cumulative healthy + deformed pre-excavation releases + live recovered hatchlings released. The fictional staff breakdown is seeded from `data/demo-excavation.json` for the admin demo, not included in public nest cards. As this is a public repository, these fictional breakdowns are not security-protected; never store genuine excavation data here. Live Supabase schema and validation must be updated and tested before production use.
+
+## Offline field app V1 — Android and Apple iOS/iPadOS
+
+Open [field.html](https://anderanakahmad.github.io/TRACChatcheryTEST/field.html) once online to cache its offline app shell and TRACC Pom Pom sector map. Then install to the home screen. On iPhone/iPad, use Safari's Share → Add to Home Screen; on Android, use Chrome's Install app/Add to Home Screen. Test an offline restart before any field visit.
+
+The field app has **its own encrypted IndexedDB vault** (AES-GCM with PBKDF2 passphrase-derived key), separate drafts for multiple nest records, automatic local saving, an offline reference sector map, device GPS capture, editable WGS84 coordinates, manual sector designation, draft/ready states and encrypted JSON backup/restore. The original nesting GPS is separate from the hatchery placement reference. No passphrase is stored or sent to a server.
+
+**Important limits:** The image map has not been georeferenced; tapping it saves only fractional image coordinates, not inferred GPS or an automatic sector. The browser geolocation API can capture device WGS84 coordinates when permitted; the device may fail to obtain a fix while offline or in poor reception. This demo **does not submit ready records, sync between devices, authenticate wardens, or securely handle real TRACC location data**. Do not enter real nesting coordinates or sensitive details in this public test app. The installed PWA may have different storage from the browser page; keep encrypted backups and the passphrase separately. Do not rely on web storage as the only copy.
+
+Implementation files: `field.html`, `assets/field-app.js`, `assets/field-store.js`, `assets/field.css`, `field.webmanifest`, `field-sw.js`. Service-worker caching is narrowly scoped to the static public app shell and map, never protected field records. When a verified georeferenced map and sector polygons become available, a subsequent version can derive WGS84 coordinates and island sector from a selected map point. Production GPS data and review requests require role-restricted backend storage and audited synchronization.
