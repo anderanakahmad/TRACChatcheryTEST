@@ -590,3 +590,38 @@ html[data-theme="dark"] .nest-grid .nest-card .progress-track {
 html[data-theme="dark"] .nest-grid .nest-card .phase-hint {
   color:#ffdaa2 !important;
 }
+
+/* V12 - interactive relocation chart: pointer, touch and keyboard focus.
+   Tooltip floats over the chart card; the persistent readout is always visible. */
+.impact-chart-card{position:relative}
+.trend-point{cursor:pointer}
+.trend-point .trend-point-hit{fill:transparent;stroke:transparent;pointer-events:all}
+.trend-point .series-dot{pointer-events:none;transition:r .16s ease,fill .16s ease,stroke-width .16s ease}
+.trend-point:is(:hover,:focus,.trend-point-active) .series-dot{
+  fill:#c6f0b3;stroke:#167d84;stroke-width:4.5;r:6.7;
+}
+.trend-point:focus{outline:none}
+.trend-point:focus-visible .series-dot{stroke:#f2fff1;stroke-width:5}
+.trend-inspector{
+  display:flex;align-items:center;gap:10px;margin:10px 0 14px;padding:12px 15px;
+  background:#e7f5ed;border:1px solid #b6dcd0;border-radius:13px;
+  color:#174d48;font-size:13px;line-height:1.5;font-weight:750;min-height:48px;
+}
+.trend-inspector-dot{font-size:20px;line-height:1;flex:none;color:#1b877f}
+.trend-tooltip{
+  position:absolute;z-index:5;transform:translate(-50%,-100%);
+  pointer-events:none;max-width:210px;padding:9px 13px;border-radius:10px;
+  text-align:center;font-size:12px;line-height:1.45;font-weight:800;
+  background:#083b47;color:#effff0;border:1px solid #91c9b2;
+  box-shadow:0 9px 24px rgba(0,23,29,.28);white-space:normal;
+}
+.trend-tooltip[hidden]{display:none!important}
+html[data-theme="dark"] .trend-inspector{
+  background:#234a4e;border-color:#527970;color:#e8faee;
+}
+html[data-theme="dark"] .trend-inspector-dot{color:#a7e5c2}
+html[data-theme="dark"] .trend-tooltip{background:#d9f6dd;color:#103d3e;border-color:#8dbbac}
+html[data-theme="dark"] .trend-point:is(:hover,:focus,.trend-point-active) .series-dot{
+  fill:#c8f1aa;stroke:#ecfff0;
+}
+@media(prefers-reduced-motion:reduce){.trend-point .series-dot{transition:none}}

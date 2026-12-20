@@ -128,7 +128,7 @@ function renderTrend(rows, selectedYear, selectedSpecies) {
   output('trendTitle',title);
   output('trendSubtitle',selectedSpecies?speciesText(selectedSpecies):tr('allTurtles'));
   const wrap=$('trendChart');
-  if(!xValues.length){wrap.innerHTML=`<p class="chart-note">${safe(tr('noGraph'))}</p>`;output('trendNote',tr('graphUpdates'));return;}
+  if(!xValues.length){wrap.innerHTML=`<p class="chart-note">${safe(tr('noGraph'))}</p>`;output('trendInspector',tr('graphUpdates'));$('trendTooltip').hidden=true;output('trendNote',tr('graphUpdates'));return;}
   const W=680,H=260,left=43,right=18,top=19,bottom=46;
   const max=Math.max(1,...counts),peak=max<=4?4:Math.ceil(max/4)*4;
   const x=i=>left+(xValues.length===1?(W-left-right)/2:i*(W-left-right)/(xValues.length-1));
@@ -144,8 +144,61 @@ function renderTrend(rows, selectedYear, selectedSpecies) {
   }
   const path=counts.map((c,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(c).toFixed(1)}`).join(' ');
   markup+=`<path class="series-line" d="${path}"/>`;
-  counts.forEach((c,i)=>{const pointLabel=monthly?`${labels[i]} ${selectedYear}`:String(xValues[i]);markup+=`<circle class="series-dot" cx="${x(i).toFixed(1)}" cy="${y(c).toFixed(1)}" r="4.7"><title>${pointLabel}: ${c} ${tr('nestsRelocated').toLowerCase()}</title></circle>`;});
-  wrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${safe(title)}: ${counts.map((v,i)=>`${monthly?labels[i]:xValues[i]} ${v}`).join(', ')}"><title>${safe(title)}</title>${markup}</svg>`;
+  // Larger transparent hit targets make the plotted data usable on phones as well as desktop.
+  const pointLabels=counts.map((_,i)=>monthly?`${labels[i]} ${selectedYear}`:String(xValues[i]));
+  counts.forEach((count,i)=>{
+    const pointText=`${pointLabels[i]}: ${numberText(count)} ${tr('nestsRelocated').toLowerCase()}`;
+    const px=x(i).toFixed(1),py=y(count).toFixed(1);
+    markup+=`<g class="trend-point" data-index="${i}" role="button" tabindex="0" aria-label="${safe(pointText)}" aria-pressed="false"><circle class="trend-point-hit" cx="${px}" cy="${py}" r="17"/><circle class="series-dot" cx="${px}" cy="${py}" r="4.7"/></g>`;
+  });
+  wrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${safe(title)}"><title>${safe(title)}</title>${markup}</svg>`;
+  const inspector=$('trendInspector'),tooltip=$('trendTooltip');
+  const pointElements=[...wrap.querySelectorAll('.trend-point')];
+  let chosen=null;
+  const pointText=i=>`${pointLabels[i]}: ${numberText(counts[i])} ${tr('nestsRelocated').toLowerCase()}`;
+  function showPoint(i,showBubble=false){
+    inspector.textContent=pointText(i);
+    pointElements.forEach((point,j)=>{
+      point.classList.toggle('trend-point-active',j===i);
+      point.setAttribute('aria-pressed',String(chosen===j));
+    });
+    tooltip.hidden=!showBubble;
+    if(!showBubble)return;
+    tooltip.textContent=pointText(i);
+    const dot=pointElements[i].querySelector('.series-dot');
+    const card=wrap.closest('.impact-chart-card');
+    if(!card||!dot)return;
+    const dotRect=dot.getBoundingClientRect(),cardRect=card.getBoundingClientRect();
+    const tooltipHalf=92;
+    const leftPos=Math.min(Math.max(dotRect.left+dotRect.width/2-cardRect.left,tooltipHalf),Math.max(tooltipHalf,card.clientWidth-tooltipHalf));
+    tooltip.style.left=`${leftPos}px`;
+    tooltip.style.top=`${Math.max(78,dotRect.top-cardRect.top-7)}px`;
+  }
+  function restorePoint(){
+    tooltip.hidden=true;
+    if(chosen!==null){showPoint(chosen,false);return;}
+    inspector.textContent=tr('graphInteractionHint');
+    pointElements.forEach(point=>{point.classList.remove('trend-point-active');point.setAttribute('aria-pressed','false');});
+  }
+  inspector.textContent=tr('graphInteractionHint');
+  tooltip.hidden=true;
+  pointElements.forEach((point,i)=>{
+    point.addEventListener('pointerenter',()=>showPoint(i,true));
+    point.addEventListener('pointerleave',restorePoint);
+    point.addEventListener('focus',()=>showPoint(i,true));
+    point.addEventListener('blur',restorePoint);
+    point.addEventListener('click',()=>{
+      chosen=chosen===i?null:i;
+      if(chosen===null)restorePoint();
+      else showPoint(chosen,true);
+    });
+    point.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();point.click();}
+      else if(event.key==='ArrowRight'||event.key==='ArrowDown'){event.preventDefault();pointElements[(i+1)%pointElements.length].focus();}
+      else if(event.key==='ArrowLeft'||event.key==='ArrowUp'){event.preventDefault();pointElements[(i-1+pointElements.length)%pointElements.length].focus();}
+      else if(event.key==='Escape'){chosen=null;restorePoint();}
+    });
+  });
   output('trendNote',[tr('graphSpan',{n:counts.reduce((a,b)=>a+b,0),period:monthly?tr('janDec'):`${xValues[0]}–${xValues.at(-1)}`}),selectedSpecies?tr('graphFiltered',{species:speciesText(selectedSpecies)}):'',tr('graphHover')].filter(Boolean).join(' '));
 }
 function renderStats() {

@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="./assets/theme-boot.js"></script>
-  <link rel="stylesheet" href="./assets/styles.css?v=dark-card-fix-v11">
-  <script type="module" src="./assets/app.js?v=tracc-v10-coastal"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=trend-points-v12">
+  <script type="module" src="./assets/app.js?v=trend-points-v12"></script>
 </head>
 <body>
   <div class="test-mode-strip" role="status"><strong data-i18n="testTitle">FIELD-TEST DEMO · FICTIONAL DATA ONLY</strong><span data-i18n="testDescription">New nest submissions require administrator approval. Demo changes stay on the same browser; phones do not sync.</span><a href="./testing.html" data-i18n="testingGuide">How testing works</a></div>
@@ -93,7 +93,9 @@
           </div>
           <section class="impact-chart-card" aria-labelledby="trendTitle">
             <div class="impact-chart-head"><div><span class="small-label" data-i18n="trendKicker">RELOCATION TRENDS</span><h3 id="trendTitle" data-i18n="trendYear">Nests relocated by year</h3><p id="trendSubtitle" data-i18n="trendInitial">Approved records across all nesting years</p></div><span class="chart-icon" aria-hidden="true">⌁</span></div>
-            <div class="trend-svg-wrap" id="trendChart" role="img" aria-label="Nest relocation trend chart" data-i18n-aria-label="trendAria"></div>
+            <div class="trend-svg-wrap" id="trendChart" role="group" aria-label="Nest relocation trend chart" data-i18n-aria-label="trendAria"></div>
+            <div id="trendTooltip" class="trend-tooltip" role="presentation" hidden></div>
+            <div class="trend-inspector" role="status" aria-live="polite" aria-atomic="true"><span class="trend-inspector-dot" aria-hidden="true">◎</span><span id="trendInspector" data-i18n="graphInteractionHint">Hover, tap, or focus a chart point to see its count.</span></div>
             <p class="chart-note" id="trendNote" data-i18n="trendChoose">Select a season for monthly nest counts, or choose all seasons for yearly counts.</p>
           </section>
         </div>
