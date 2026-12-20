@@ -546,3 +546,47 @@ html[data-theme="dark"] .stats-overview .stat-icon{color:#abeac7}
 @media(max-width:700px){.hero-grid{display:flex;flex-direction:column;gap:5px;min-height:0;padding:42px 0 113px}.hero-copy{padding:0}.hero h1{font-size:clamp(40px,9.3vw,55px);margin:20px 0 17px}.hero-copy>p{font-size:14px;line-height:1.65}.hero .eyebrow{font-size:10px;letter-spacing:.11em}.hero-footer{margin-top:22px}.hero-visual{height:344px;min-height:0;width:100%;margin-top:8px}.hero-artwork{height:100%;min-height:0;width:100%;transform:none}.hero-custom-art{height:336px;max-height:336px;max-width:94%;width:auto}.hero-waterline{height:94px}.stats-section{padding:42px 0 50px}.nest-grid{gap:15px}.nest-card{min-height:325px}}
 @media(max-width:480px){.hero-grid{padding:35px 0 95px}.hero h1{font-size:clamp(37px,10vw,47px)}.hero-visual{height:290px}.hero-custom-art{height:288px;max-height:288px}.hero-waterline{height:74px}.stats-overview .stat{padding:17px 14px;min-height:104px}.stats-overview .stat-value{font-size:33px}.nest-card{padding:20px 19px;min-height:322px}.nest-card .nest-card-illustration{width:90px;height:81px;top:48px}.nest-card .nest-card-intro:has(.nest-card-illustration) .card-title,.nest-card .nest-card-intro:has(.nest-card-illustration) .card-species{padding-right:88px}.nest-card .card-title{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.nest-card,.hero .btn-coral{transition:none}}
+
+/* V11: Dark nest-card contrast fix. V10 gave list cards a light background
+   with a more specific .nest-grid.list-layout .nest-card selector, causing
+   white cards and nearly white text on dark-mode screens. Both layouts now
+   use the same dark surface and accessible text contrast. */
+html[data-theme="dark"] .nest-grid .nest-card,
+html[data-theme="dark"] .nest-grid.list-layout .nest-card {
+  background:linear-gradient(145deg,#173c43 0%,#15323c 100%) !important;
+  border-color:#41646a !important;
+  color:#eff7f4 !important;
+  box-shadow:0 10px 26px rgba(0,8,13,.26);
+}
+html[data-theme="dark"] .nest-grid .nest-card:hover,
+html[data-theme="dark"] .nest-grid.list-layout .nest-card:hover,
+html[data-theme="dark"] .nest-grid .nest-card:focus-visible {
+  border-color:#8bc3b0 !important;
+  box-shadow:0 14px 34px rgba(0,9,13,.38);
+}
+html[data-theme="dark"] .nest-grid .nest-card .card-title,
+html[data-theme="dark"] .nest-grid .nest-card .card-meta-value,
+html[data-theme="dark"] .nest-grid .nest-card .progress-head strong {
+  color:#f1fbf5 !important;
+}
+html[data-theme="dark"] .nest-grid .nest-card .card-species,
+html[data-theme="dark"] .nest-grid .nest-card .card-season,
+html[data-theme="dark"] .nest-grid .nest-card .card-meta-label,
+html[data-theme="dark"] .nest-grid .nest-card .progress-head span,
+html[data-theme="dark"] .nest-grid .nest-card .progress-unknown {
+  color:#bed8d2 !important;
+}
+html[data-theme="dark"] .nest-grid .nest-card .card-footer,
+html[data-theme="dark"] .nest-grid .nest-card .card-footer span {
+  color:#b9ecb7 !important;
+}
+html[data-theme="dark"] .nest-grid .nest-card .card-footer,
+html[data-theme="dark"] .nest-grid .nest-card .card-detail-row {
+  border-color:#45666c !important;
+}
+html[data-theme="dark"] .nest-grid .nest-card .progress-track {
+  background:#2d535a !important;
+}
+html[data-theme="dark"] .nest-grid .nest-card .phase-hint {
+  color:#ffdaa2 !important;
+}
