@@ -8,7 +8,8 @@ export const SITE = {
   ORGANIZATION_NAME: 'TRACC',
   WEBSITE_URL: 'https://tracc.org/',
   // Optional artist-supplied illustration paths. Leave blank to keep original artwork/icons.
-  HERO_ART_URL: '', // e.g. './assets/illustrations/community-turtle.png'
+  HERO_ART_URL: './assets/illustrations/tracc-main-turtle.webp', // e.g. './assets/illustrations/community-turtle.png'
   STATUS_ICONS: { incubating: '', emergence_soon: '', awaiting_update: '', emerged: '', excavated: '' },
+  CARD_ART_URLS: { emergence_soon: './assets/illustrations/tracc-emerging-hatchling.webp', awaiting_update: './assets/illustrations/tracc-emerging-hatchling.webp', emerged: './assets/illustrations/tracc-emerged-hatchling.webp', excavated: './assets/illustrations/tracc-emerged-hatchling.webp' },
   INSTAGRAM_URL: 'https://www.instagram.com/traccborneo/',
 };

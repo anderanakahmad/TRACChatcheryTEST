@@ -416,3 +416,53 @@ html[lang="ms"] .activity-item{min-width:0}
 @media(max-width:780px){.nest-grid.list-layout .nest-card{grid-template-columns:repeat(2,minmax(0,1fr))}.nest-grid.list-layout .nest-card .card-detail-row{flex-wrap:wrap}}
 @media(max-width:700px){html[lang="ms"] .nav-links{display:none}html[lang="ms"] .nav-inner{justify-content:space-between}html[lang="ms"] .hero h1{font-size:clamp(39px,9vw,58px)}.stats-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.stats-controls label{min-width:0}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-wrap{min-width:0}.filter-wrap select{font-size:12px}.dialog-details,.outcome-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.result-row{flex-wrap:wrap;gap:12px}.result-tools{width:100%;justify-content:flex-start;gap:10px}.followed-filter{flex:1 0 100%}.nest-sort{flex:1 1 135px}.nest-sort select{min-width:0;width:100%}.view-switch{flex-shrink:0}}
 @media(max-width:420px){.nav-inner,html[lang="ms"] .nav-inner{height:auto;flex-wrap:wrap;padding:12px 0;justify-content:space-between;gap:10px}.visitor-top-actions{flex:1 1 auto;justify-content:flex-end;flex-wrap:wrap}.hero h1{font-size:clamp(37px,10vw,48px)}.nest-grid.list-layout .nest-card{grid-template-columns:minmax(0,1fr)}.nest-grid.list-layout .nest-card .card-detail-row{border-top:1px solid var(--line);padding-top:10px}.card-detail-row{flex-wrap:wrap}.dialog-title{padding-right:25px}.dialog-foot{gap:10px}.outcome-box{padding:13px}.impact-table-head span{font-size:10px}.hero-buttons{gap:15px}}
+
+
+/* V9 artwork layout: original nest record information stays fully visible. */
+.hero-grid { min-height: 690px; padding-top: 76px; padding-bottom: 112px; grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr); }
+.hero-visual { min-height: 585px; }
+.hero-artwork { width:min(580px,100%); min-height: 550px; }
+.hero-custom-art { width:100%; height:auto; max-height:610px; max-width:100%; object-fit:contain; object-position:center center; transform:none; filter:drop-shadow(0 24px 28px #021e2b29); }
+.hero h1 { font-size:clamp(52px,5.15vw,74px); line-height:1.12; }
+.hero-tag { bottom:8px; right:0; }
+/* Place SEASON at upper left, phase badge at upper right. */
+.nest-card .nest-card-intro { position:relative; min-height:121px; }
+.nest-card .card-top { display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:8px; position:relative; z-index:2; min-width:0; }
+.nest-card .card-season { order:0; white-space:nowrap; flex:0 0 auto; }
+.nest-card .nest-status { order:1; margin-left:auto; max-width:68%; white-space:nowrap; font-size:10px; gap:5px; line-height:1.3; padding:6px 9px; justify-content:center; }
+.nest-card .card-title { position:relative; z-index:1; margin-top:18px; font-size:clamp(20px,1.75vw,25px); }
+.nest-card .card-species { position:relative; z-index:1; display:block; }
+.nest-card .nest-card-illustration { pointer-events:none; position:absolute; display:block; top:43px; right:0; width:105px; height:91px; z-index:0; background-position:right center; background-repeat:no-repeat; background-size:contain; filter:drop-shadow(0 8px 9px #06232b40); }
+.nest-card .nest-card-intro:has(.nest-card-illustration) .card-title,
+.nest-card .nest-card-intro:has(.nest-card-illustration) .card-species { padding-right:107px; }
+.nest-card .nest-card-intro:has(.nest-card-illustration) { min-height:131px; }
+.nest-card .nest-card-progress { position:relative; z-index:1; }
+.nest-grid.list-layout .nest-card .nest-card-illustration { display:none; }
+.nest-grid.list-layout .nest-card .nest-card-intro:has(.nest-card-illustration) { min-height:0; }
+.nest-grid.list-layout .nest-card .nest-card-intro:has(.nest-card-illustration) .card-title,
+.nest-grid.list-layout .nest-card .nest-card-intro:has(.nest-card-illustration) .card-species { padding-right:0; }
+html[lang="ms"] .nest-card .nest-status { font-size:9px; }
+@media(max-width:940px) {
+  .hero-grid { min-height:630px; padding-top:65px; padding-bottom:90px; }
+  .hero-visual { min-height:480px; }
+  .hero-artwork { min-height:430px; }
+  .hero-custom-art { max-height:510px; }
+}
+@media(max-width:700px) {
+  .hero-grid { min-height:0; padding-top:53px; padding-bottom:70px; }
+  .hero-visual { min-height:440px; margin-top:20px; }
+  .hero-artwork { min-height:390px; }
+  .hero-custom-art { max-height:440px; width:auto; }
+  .hero h1 { font-size:clamp(43px,10vw,60px); }
+  .nest-card .card-title { font-size:clamp(20px,5vw,25px); }
+}
+@media(max-width:400px) {
+  .hero-visual { min-height:380px; }
+  .hero-artwork { min-height:340px; }
+  .hero-custom-art { max-height:385px; }
+  .hero-tag { right:0; bottom:0; max-width:195px; }
+  .nest-card .nest-card-illustration { width:86px; height:80px; top:44px; }
+  .nest-card .nest-card-intro:has(.nest-card-illustration) .card-title,
+  .nest-card .nest-card-intro:has(.nest-card-illustration) .card-species { padding-right:88px; }
+  .nest-card .nest-status { font-size:9px; padding:5px 8px; }
+}

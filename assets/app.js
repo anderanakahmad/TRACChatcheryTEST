@@ -84,7 +84,8 @@ function timeCard(n) {
 function nestReleaseShown(n){return ['emerged','excavated'].includes(n.status) && goodNum(n.released_hatchlings) && Number(n.released_hatchlings)>0;}
 function renderCard(n) {
   return `<button class="nest-card" type="button" data-nest="${safe(n.id)}" aria-label="${safe(tr('openNest'))} ${safe(n.id)}">
-  <div class="nest-card-intro"><div class="card-top">${statusBadge(n)}<span class="card-season">${tr('season').toUpperCase()} ${safe(seasonOf(n))}</span></div>
+  <div class="nest-card-intro"><div class="card-top"><span class="card-season">${tr('season').toUpperCase()} ${safe(seasonOf(n))}</span>${statusBadge(n)}</div>
+  ${SITE.CARD_ART_URLS?.[displayPhase(n)] ? `<span class="nest-card-illustration" aria-hidden="true" style="background-image:url('${safe(SITE.CARD_ART_URLS[displayPhase(n)])}')"></span>` : ''}
   <h3 class="card-title">${tr('nest')} ${safe(n.id)}</h3><span class="card-species">${safe(speciesText(n.species))} · ${safe(locationText(n.island_sector_found))}</span></div>
   <div class="nest-card-progress">${timeCard(n)}</div><div class="card-detail-row"><div><span class="card-meta-label">${tr('eggsRelocated')}</span><span class="card-meta-value">${numberText(n.egg_count)}</span></div>${nestReleaseShown(n)?`<div><span class="card-meta-label">${tr('hatchlingsReleased')}</span><span class="card-meta-value hatchlings-value">${numberText(n.released_hatchlings)}</span></div>`:''}<div><span class="card-meta-label">${tr('relocatedOn')}</span><span class="card-meta-value">${dateText(n.date_relocated)}</span></div></div>
   <div class="card-footer"><span>${followed.has(n.id)?'★ ':''}${tr('viewJourney')}</span><span aria-hidden="true">↗</span></div></button>`;
@@ -285,8 +286,10 @@ function showSector(sector,scroll=true){
 function configureHeroArtwork(){
   if(!SITE.HERO_ART_URL)return;
   const host=$('heroArtwork');const img=document.createElement('img');img.src=SITE.HERO_ART_URL;img.alt='';img.className='hero-custom-art';
-  img.addEventListener('error',()=>{host.replaceChildren(); host.textContent=tr('artError');});
-  host.replaceChildren(img);
+  // Keep the original SVG until custom artwork is successfully loaded.
+  // Missing files should never replace the hero with a broken-image message.
+  img.addEventListener('load',()=>{host.replaceChildren(img);});
+  img.addEventListener('error',()=>{console.warn('Hero artwork missing; retaining built-in illustration.');});
 }
 async function start() {
   $('demoBanner').hidden = !isDemo();
