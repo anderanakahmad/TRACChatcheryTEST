@@ -18,7 +18,7 @@
 4. Refresh the visitor portal in the same browser. The approved fictional nest should appear.
 5. **Different phones do not share local demo data.** For testing a warden-to-admin handoff on different devices, send the downloaded request JSON file privately to the admin; the admin imports it and simulates approval in their browser. Other visitors still cannot see that approval automatically.
 
-On GitHub Pages, `assets/config.js` currently uses `DATA_SOURCE: 'demo'`. The 56 fictional example nests are read from `data/demo-nests.json`. Local browser submissions are held in `localStorage`; they are not sent to GitHub or any backend.
+On GitHub Pages, `assets/config.js` currently uses `DATA_SOURCE: 'demo'`. The 256 fictional example nests (including 200 additional records across 2022–2026) are read from `data/demo-nests.json`. Local browser submissions are held in `localStorage`; they are not sent to GitHub or any backend.
 
 For a *manual* shared public demonstration without a live database, an administrator would need to export **approved public-only** JSON, commit it as `data/nests.json`, and change `DATA_SOURCE` to `json`. **Never put review-request files, unpublished fields, staff-only data or protected research data in this public GitHub repository.**
 
@@ -43,3 +43,9 @@ The field app has **its own encrypted IndexedDB vault** (AES-GCM with PBKDF2 pas
 **Important limits:** The image map has not been georeferenced; tapping it saves only fractional image coordinates, not inferred GPS or an automatic sector. The browser geolocation API can capture device WGS84 coordinates when permitted; the device may fail to obtain a fix while offline or in poor reception. This demo **does not submit ready records, sync between devices, authenticate wardens, or securely handle real TRACC location data**. Do not enter real nesting coordinates or sensitive details in this public test app. The installed PWA may have different storage from the browser page; keep encrypted backups and the passphrase separately. Do not rely on web storage as the only copy.
 
 Implementation files: `field.html`, `assets/field-app.js`, `assets/field-store.js`, `assets/field.css`, `field.webmanifest`, `field-sw.js`. Service-worker caching is narrowly scoped to the static public app shell and map, never protected field records. When a verified georeferenced map and sector polygons become available, a subsequent version can derive WGS84 coordinates and island sector from a selected map point. Production GPS data and review requests require role-restricted backend storage and audited synchronization.
+
+## Expanded fictional dataset (December 2026)
+
+The visitor demo contains **256 fully fictional approved nests**, with 200 new examples added to the existing 56. The relocation-date range is 3 January 2022 through 18 December 2026. Annual counts: 2022 = 40; 2023 = 40; 2024 = 40; 2025 = 66; 2026 = 70. The sample records use example species, sector codes, timing and varied nest milestones; **none of these figures are TRACC's real conservation results**. All original 56 demo records were preserved. Fictional research/excavation data for completed nests is in `data/demo-excavation.json`, and the generated release totals were validated against its component counts.
+
+The visitor portal fetches the demo file without the HTTP cache, so it receives the updated base records on reload. Previously approved **browser-local** demo edits can still override matching seed IDs, and browser-local added records remain present; therefore individual testers may see counts different from the pristine 256-record baseline until resetting their local demo state.
