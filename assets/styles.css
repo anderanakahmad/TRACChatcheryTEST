@@ -466,3 +466,83 @@ html[lang="ms"] .nest-card .nest-status { font-size:9px; }
   .nest-card .nest-card-intro:has(.nest-card-illustration) .card-species { padding-right:88px; }
   .nest-card .nest-status { font-size:9px; padding:5px 8px; }
 }
+
+
+/* TRACC visual refresh v10: artist-led coastal hero, gentle impact cards, original nest fields retained. */
+:root{--tracc-deep:#052f3a;--tracc-lagoon:#167e91;--tracc-lime:#c2edab;--tracc-ivory:#f9f8ef;}
+.site-header{background:#06333e;border-bottom:1px solid #b2efe522}
+.site-header .nav-links a:hover{color:#c5efb8}
+.hero{isolation:isolate;background:radial-gradient(ellipse 55% 76% at 81% 36%,#1a98a353,transparent 79%),linear-gradient(110deg,#052c36 0%,#064b5a 55%,#0c6b84 100%)!important;color:#f9f8eb}
+.hero:before{position:absolute;content:"";inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 84% 22%,#a2e8e53b 0 7px,transparent 9px),radial-gradient(circle at 91% 33%,#caf7e333 0 4px,transparent 6px)}
+.hero:after{opacity:.024}
+.hero-grid{position:relative;z-index:2;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:25px;min-height:670px;padding-top:68px;padding-bottom:145px;align-items:center}
+.hero-copy{max-width:660px;padding:0;position:relative;z-index:4}
+.hero .eyebrow{color:#bcebc5;font-size:11px;line-height:1.5;letter-spacing:.17em}
+.hero .eyebrow-line{background:#a6dec1;width:36px}
+.hero h1{font-size:clamp(45px,4.65vw,68px);line-height:1.1;font-weight:800;letter-spacing:-.043em;color:#fff9ed;margin:27px 0 22px;max-width:690px;text-wrap:balance}
+.hero h1 em{display:block;color:#c2edab;font-style:normal}
+.hero-copy>p{color:#d1e9e5;line-height:1.72;max-width:510px;font-size:clamp(15px,1.2vw,17px);margin-bottom:27px}
+.hero .btn-coral{background:#bceca4;color:#05363b;border-radius:999px;box-shadow:0 8px 24px #062c2c55;padding:14px 24px}
+.hero .btn-coral:hover{background:#d8fac4}
+.hero .text-link{color:#e8faef;border-color:#abd7cb}
+.hero-footer{margin-top:31px;color:#bedfda;font-size:11px}
+.hero .live-pip{background:#b8e7a7;box-shadow:0 0 0 4px #bceca41e}
+.hero-visual{min-height:495px;align-items:center;justify-content:center;z-index:2;overflow:visible}
+.hero-artwork{min-height:0;width:min(540px,100%);display:flex;justify-content:center;transform:translate(8px,4px)}
+.hero-custom-art{width:min(535px,100%);height:auto;max-height:530px;object-fit:contain;filter:drop-shadow(0 20px 30px #00272b61)}
+.hero-orbit,.hero .bubbles,.hero-tag{display:none}
+.hero-waterline{position:absolute;left:-1%;width:102%;bottom:0;height:162px;z-index:3;pointer-events:none}
+.hero-waterline svg{width:100%;height:100%;display:block}
+.hero-curve{display:none}
+.stats-section{background:linear-gradient(180deg,#eaf7f1,#f6f8f0);padding:64px 0 68px}
+.stats-header .small-label{color:#26897b;letter-spacing:.14em}
+.stats-header h2{letter-spacing:-.045em}
+.stats-header h2 em{color:#298f7e}
+.stats-overview{gap:20px}
+.stats-overview .stat-grid,.stats-summary-col .impact-table-card,.impact-chart-card{border:1px solid #cce3d9;border-radius:19px;box-shadow:0 12px 35px #164c430e}
+.stats-overview .stat-grid,.stats-summary-col .impact-table-card,.impact-chart-card{background:#fffefa}
+.stats-overview .stat{padding:21px 23px;min-height:118px}
+.stats-overview .stat-value{color:#134a50;letter-spacing:-.045em;font-size:clamp(34px,3vw,43px)}
+.stats-overview .stat-icon{color:#269282}
+.stats-overview .stat-label{color:#537e75}
+.impact-table-head{background:#eff9f0}
+.activity-band{background:#e3f2e9;border-color:#d1e7dc}
+.activity-item{border-radius:15px}
+.nests-section{background:linear-gradient(180deg,#f9faf6,#f4f8f2)}
+.nests-section .section-heading h2{letter-spacing:-.045em}
+.filters{border-color:#d0e2d8;box-shadow:0 10px 25px #11462c0c}
+.nest-grid{gap:21px}
+.nest-card{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(145deg,#fffefa 5%,#f1faf4 100%);border:1px solid #c8ded6;border-radius:18px;box-shadow:0 10px 24px #154d390a;min-height:340px;padding:23px 23px 20px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.nest-card:hover,.nest-card:focus-visible{transform:translateY(-3px);border-color:#86bfb0;box-shadow:0 20px 42px #15544020}
+.nest-card .nest-card-intro{min-height:132px}
+.nest-card .card-top{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:8px}
+.nest-card .card-season{order:0;color:#59847c;font-size:10px;letter-spacing:.06em}
+.nest-card .nest-status{order:1;min-height:27px;max-width:69%;font-size:10px;line-height:1.25;padding:6px 9px}
+.nest-card .card-title{font-size:clamp(19px,1.7vw,23px);line-height:1.2;letter-spacing:-.035em;color:#123f47;margin:18px 0 6px}
+.nest-card .card-species{font-size:12px;color:#5d837a}
+.nest-card .nest-card-illustration{top:48px;right:-6px;width:102px;height:90px;filter:drop-shadow(0 7px 10px #164b4530)}
+.nest-card .nest-card-intro:has(.nest-card-illustration) .card-title,
+.nest-card .nest-card-intro:has(.nest-card-illustration) .card-species{padding-right:95px}
+.nest-card .progress-head{margin-top:8px}
+.nest-card .card-detail-row{margin-top:auto;gap:12px 8px}
+.nest-card .card-meta-label{color:#6c9187}
+.nest-card .card-meta-value{color:#16474d}
+.nest-card .card-footer{color:#237d72}
+.nest-grid.list-layout .nest-card{min-height:0;background:#fffefa}
+.nest-grid.list-layout .nest-card .nest-card-intro{min-height:0}
+html[data-theme="dark"] .hero{background:radial-gradient(ellipse 55% 76% at 81% 36%,#1a98a334,transparent 79%),linear-gradient(110deg,#052832 0%,#093e4b 55%,#0d596e 100%)!important}
+html[data-theme="dark"] .stats-section{background:#0c252c}
+html[data-theme="dark"] .nests-section{background:linear-gradient(180deg,#0e242b,#102c32)}
+html[data-theme="dark"] .stats-overview .stat-grid,html[data-theme="dark"] .stats-summary-col .impact-table-card,html[data-theme="dark"] .impact-chart-card,html[data-theme="dark"] .nest-card{background:linear-gradient(145deg,#17353d,#173c43);border-color:#35575c}
+html[data-theme="dark"] .impact-table-head{background:#20444a}
+html[data-theme="dark"] .nest-card .card-title,html[data-theme="dark"] .nest-card .card-meta-value{color:#edfaf2}
+html[data-theme="dark"] .nest-card .card-season,html[data-theme="dark"] .nest-card .card-species,html[data-theme="dark"] .nest-card .card-meta-label{color:#accfc5}
+html[data-theme="dark"] .nest-card .card-footer{color:#bce9b5}
+html[data-theme="dark"] .stats-overview .stat-value{color:#d5f7dd}
+html[data-theme="dark"] .stats-overview .stat-label{color:#b8d6d0}
+html[data-theme="dark"] .stats-overview .stat-icon{color:#abeac7}
+@media(max-width:1100px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);min-height:595px;padding-top:55px;padding-bottom:125px}.hero h1{font-size:clamp(44px,5vw,60px)}.hero-visual{min-height:435px}.hero-custom-art{max-height:470px}}
+@media(max-width:850px){.hero-grid{gap:10px;min-height:530px}.hero h1{font-size:clamp(39px,5.3vw,52px)}.hero-visual{min-height:370px}.hero-custom-art{max-height:400px}.hero-waterline{height:125px}}
+@media(max-width:700px){.hero-grid{display:flex;flex-direction:column;gap:5px;min-height:0;padding:42px 0 113px}.hero-copy{padding:0}.hero h1{font-size:clamp(40px,9.3vw,55px);margin:20px 0 17px}.hero-copy>p{font-size:14px;line-height:1.65}.hero .eyebrow{font-size:10px;letter-spacing:.11em}.hero-footer{margin-top:22px}.hero-visual{height:344px;min-height:0;width:100%;margin-top:8px}.hero-artwork{height:100%;min-height:0;width:100%;transform:none}.hero-custom-art{height:336px;max-height:336px;max-width:94%;width:auto}.hero-waterline{height:94px}.stats-section{padding:42px 0 50px}.nest-grid{gap:15px}.nest-card{min-height:325px}}
+@media(max-width:480px){.hero-grid{padding:35px 0 95px}.hero h1{font-size:clamp(37px,10vw,47px)}.hero-visual{height:290px}.hero-custom-art{height:288px;max-height:288px}.hero-waterline{height:74px}.stats-overview .stat{padding:17px 14px;min-height:104px}.stats-overview .stat-value{font-size:33px}.nest-card{padding:20px 19px;min-height:322px}.nest-card .nest-card-illustration{width:90px;height:81px;top:48px}.nest-card .nest-card-intro:has(.nest-card-illustration) .card-title,.nest-card .nest-card-intro:has(.nest-card-illustration) .card-species{padding-right:88px}.nest-card .card-title{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.nest-card,.hero .btn-coral{transition:none}}

@@ -1,7 +1,7 @@
 /** Bilingual visitor text. Scientific names, measurements and source-record values stay unchanged. */
 const en={
  impact:'Hatchery impact',explore:'Explore nests',ourWork:'Our work',how:'How it works',staff:'Staff portal',
- heroPara:'Every protected nest brings us one step closer to a future where sea turtles thrive. Follow their journey from relocation to emergence, with updates from our hatchery team.',
+ heroPara:'Explore nest progress, meet the work behind each hatchling release, and follow TRACC’s sea turtle conservation efforts on Pom Pom Island.',
  heroExplore:'Explore our nests',heroRead:'How to read a nest record',allSeasons:'All seasons',allSpecies:'All species',
  searchPlaceholder:'Search nest ID or warden…',clear:'Clear filters',sortBy:'Sort by',latest:'Latest relocated',soon:'Emerging soon',
  grid:'Grid',list:'List',followedOnly:'Show followed nests only',nestsRelocated:'Nests relocated',eggsRelocated:'Eggs relocated',hatchlingsReleased:'Hatchlings released',nestsIncubating:'Nests under monitoring',
@@ -17,11 +17,11 @@ const en={
  browseNests:'Browse nests',noNests:'No matching nests found',reset:'Reset filters',estimatedWarning:'This bar tracks calendar time toward the estimated emergence date, not embryo development.',
  mappedSector:'See this island sector on the map',preview:'Preview only · All nest records are fictional examples',
  simpleStatus:'Status comes from observations approved by the hatchery team.',
- heroKicker:'POM POM ISLAND · SABAH, MALAYSIA',
+ heroKicker:'TRACC HATCHERY PORTAL · POM POM ISLAND',
 };
 const ms={
  impact:'Impak pusat penetasan',explore:'Terokai sarang',ourWork:'Usaha kami',how:'Cara ia berfungsi',staff:'Portal kakitangan',
- heroPara:'Setiap sarang yang dilindungi membawa kita lebih dekat kepada masa depan penyu yang lebih baik. Ikuti perjalanan sarang daripada pemindahan sehingga anak penyu muncul, berdasarkan kemas kini pasukan pusat penetasan.',
+ heroPara:'Ikuti perkembangan sarang, kenali usaha di sebalik setiap pelepasan anak penyu dan terokai pemuliharaan penyu TRACC di Pulau Pom Pom.',
  heroExplore:'Terokai sarang kami',heroRead:'Cara membaca rekod sarang',allSeasons:'Semua musim',allSpecies:'Semua spesies',
  searchPlaceholder:'Cari ID sarang atau nama warden…',clear:'Kosongkan penapis',sortBy:'Susun ikut',latest:'Terbaharu dipindahkan',soon:'Dijangka menetas',
  grid:'Grid',list:'Senarai',followedOnly:'Paparkan sarang diikuti sahaja',nestsRelocated:'Sarang dipindahkan',eggsRelocated:'Telur dipindahkan',hatchlingsReleased:'Anak penyu dilepaskan',nestsIncubating:'Sarang dipantau',
@@ -37,7 +37,7 @@ const ms={
  browseNests:'Lihat sarang',noNests:'Tiada sarang yang sepadan',reset:'Tetapkan semula penapis',estimatedWarning:'Bar ini menunjukkan masa kalendar menuju tarikh jangkaan kemunculan, bukan perkembangan embrio.',
  mappedSector:'Lihat sektor pulau ini pada peta',preview:'Pratonton · Semua rekod sarang hanyalah contoh rekaan',
  simpleStatus:'Status berdasarkan pemerhatian yang diluluskan oleh pasukan pusat penetasan.',
- heroKicker:'PULAU POM POM · SABAH, MALAYSIA',
+ heroKicker:'PORTAL PENETASAN TRACC · PULAU POM POM',
 };
 Object.assign(en,{
   "testTitle": "FIELD-TEST DEMO · FICTIONAL DATA ONLY",
@@ -45,8 +45,8 @@ Object.assign(en,{
   "testingGuide": "How testing works",
   "demoNotice": "DEMONSTRATION PORTAL · The nest records below are fictional examples, not TRACC monitoring data.",
   "brandCaption": "SEA TURTLE HATCHERY",
-  "heroHeading1": "Small beginnings.",
-  "heroHeading2": "Ocean-sized hope.",
+  "heroHeading1": "Follow sea turtle nests",
+  "heroHeading2": "from beach to ocean.",
   "loading": "Loading hatchery records…",
   "heroTag1": "One nest at a time.",
   "heroTag2": "A future worth protecting.",
@@ -234,8 +234,8 @@ Object.assign(ms,{
   "testingGuide": "Panduan ujian",
   "demoNotice": "PORTAL DEMO · Rekod sarang ini ialah contoh rekaan, bukan data pemantauan TRACC.",
   "brandCaption": "PUSAT PENETASAN PENYU",
-  "heroHeading1": "Permulaan kecil.",
-  "heroHeading2": "Harapan seluas lautan.",
+  "heroHeading1": "Ikuti perjalanan sarang penyu",
+  "heroHeading2": "dari pantai ke lautan.",
   "loading": "Memuatkan rekod penetasan…",
   "heroTag1": "Satu sarang demi satu.",
   "heroTag2": "Demi masa depan penyu.",
