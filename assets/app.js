@@ -1,5 +1,5 @@
 import { loadNests, isDemo, isLive } from './api.js';
-import { SITE } from './config.js';
+import { SITE } from './config.js?v=art-20261220-b';
 import {translate,localizeRecordText} from './i18n.js?v=8-bm';
 import {createQrSvg} from './qr.js';
 import {daysSinceRelocation,displayPhase} from './phase.js';
@@ -285,11 +285,16 @@ function showSector(sector,scroll=true){
 }
 function configureHeroArtwork(){
   if(!SITE.HERO_ART_URL)return;
-  const host=$('heroArtwork');const img=document.createElement('img');img.src=SITE.HERO_ART_URL;img.alt='';img.className='hero-custom-art';
-  // Keep the original SVG until custom artwork is successfully loaded.
-  // Missing files should never replace the hero with a broken-image message.
-  img.addEventListener('load',()=>{host.replaceChildren(img);});
-  img.addEventListener('error',()=>{console.warn('Hero artwork missing; retaining built-in illustration.');});
+  const host=$('heroArtwork');if(!host)return;
+  const img=document.createElement('img');
+  img.alt='';img.className='hero-custom-art';
+  img.decoding='async';img.loading='eager';
+  const show=()=>{if(img.naturalWidth>0)host.replaceChildren(img);};
+  // Register handlers before setting the source; cover images restored from cache too.
+  img.addEventListener('load',show);
+  img.addEventListener('error',()=>console.warn('Custom turtle illustration unavailable:',img.src));
+  img.src=SITE.HERO_ART_URL;
+  if(img.complete)show();
 }
 async function start() {
   $('demoBanner').hidden = !isDemo();
