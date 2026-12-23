@@ -1,6 +1,6 @@
 import { loadNests, isDemo, isLive } from './api.js';
 import { SITE } from './config.js?v=incubating-v14';
-import {translate,localizeRecordText} from './i18n.js?v=v17-compact';
+import {translate,localizeRecordText} from './i18n.js?v=v17-sector-letter';
 import {createQrSvg} from './qr.js';
 import {daysSinceRelocation,displayPhase} from './phase.js';
 import {initThemeToggle} from './theme.js?v=8-bm';
@@ -28,7 +28,11 @@ const tr=(key,params)=>translate(language,key,params);
 const locale=()=>language==='ms'?'ms-MY':'en-GB';
 const speciesText=s=>tr(({'Green turtle':'green','Hawksbill turtle':'hawksbill','Olive ridley turtle':'olive','Other / unconfirmed':'otherSpecies'})[s]||'unclassified');
 const recordText=s=>localizeRecordText(language,s);
-const locationText=s=>s?recordText(s):tr('island');
+const sectorLetter=value=>{
+  const match=/^\\s*([A-G])(?:[1-9])?\\s*$/i.exec(String(value||''));
+  return match?match[1].toUpperCase():null;
+};
+const locationText=s=>sectorLetter(s)?tr('sectorActive',{sector:sectorLetter(s)}):tr('sectorUnassigned');
 let selectedSector=null;
 let selectedSectorFilter='';
 let loadFailed=false;
@@ -47,7 +51,7 @@ function applyLanguage(){
   $('languageSwitch').setAttribute('aria-label',language==='en'?'View in Bahasa Melayu':'View in English');
 }
 
-const sectorCodes = new Set(['A1','A2','A3','B1','B2','B3','C1','C2','C3','D1','D2','D3','E','F1','F2','F3','G1','G2']);
+const sectorCodes = new Set(['A','B','C','D','E','F','G']);
 function statusVisual(status) { const icon = SITE.STATUS_ICONS?.[status]; return icon ? `<img class="status-art" src="${safe(icon)}" alt="" loading="lazy">` : `<span class="status-art-fallback" aria-hidden="true">${{incubating:'◔',emergence_soon:'◉',awaiting_update:'◷',emerged:'✦',excavated:'◇'}[status] || '◌'}</span>`; }
 function statusBadge(n) { const phase=displayPhase(n);return `<span class="nest-status status-${statusClass(phase)}">${statusVisual(phase)}${safe(filteredStatus(phase))}</span>`; }
 
@@ -338,32 +342,50 @@ function renderStatusOverview(){
     btn.append(dot,label,count);host.append(btn);
   }
 }
-function sectorMatches(n,code){return String(n.island_sector_found||'').trim().toUpperCase()===code;}
+function sectorMatches(n,code){return sectorLetter(n.island_sector_found)===code;}
 function updateSectorSelect(){
-  const code=$('sectorBrowse').value;
-  for(const b of $('sectorQuickList').querySelectorAll('button[data-sector]')){
-    const on=b.dataset.sector===code;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));
+  const code=selectedSector||'';
+  const list=code?allNests.filter(n=>sectorMatches(n,code)):allNests;
+  output('sectorSelectedTitle',code?tr('sectorHeadingLetter',{letter:code}):tr('allSectorSummary'));
+  output('sectorSelectedCount',tr('sectorNestTotal',{count:numberText(list.length)}));
+  const missing=list.filter(n=>!sectorLetter(n.island_sector_found)).length;
+  output('sectorSelectedCaption',code?tr('sectorSelectedHint'):missing?
+    tr('sectorAllWithUnassigned',{n:numberText(missing)}):tr('sectorOverviewHint'));
+  const kinds=new Map();
+  for(const n of list)kinds.set(n.species,(kinds.get(n.species)||0)+1);
+  const display=$('sectorSpeciesCounts');display.replaceChildren();
+  for(const [species,count] of [...kinds].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))){
+    const pill=document.createElement('span');pill.className='sector-species-pill';
+    const label=document.createElement('span');label.textContent=speciesText(species);
+    const val=document.createElement('strong');val.textContent=numberText(count);
+    pill.append(label,val);display.append(pill);
   }
-  $('showSectorNests').disabled=!code;
-  const count=code?allNests.filter(n=>sectorMatches(n,code)).length:0;
-  output('sectorRecordCount',code?tr('sectorOptionCount',{sector:code,count:numberText(count)}):tr('sectorSelectPrompt'));
+  for(const b of $('sectorQuickList').querySelectorAll('button[data-sector]')){
+    const active=b.dataset.sector===code;
+    b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));
+  }
+  $('showAllSectors').classList.toggle('is-active',!code);
+  $('showAllSectors').setAttribute('aria-pressed',String(!code));
+  $('showSectorNests').textContent=code?tr('viewSectorRecords',{letter:code}):tr('browseSectorResults');
 }
 function renderSectorExplorer(){
-  const select=$('sectorBrowse'),old=select.value,host=$('sectorQuickList');
-  select.replaceChildren();host.replaceChildren();
-  const all=document.createElement('option');all.value='';all.textContent=tr('allSectorCodes');select.append(all);
-  for(const code of [...sectorCodes].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))){
+  const area=$('sectorQuickList');area.replaceChildren();
+  for(const code of sectorCodes){
     const count=allNests.filter(n=>sectorMatches(n,code)).length;
-    const label=tr('sectorOptionCount',{sector:code,count:numberText(count)});
-    const option=document.createElement('option');option.value=code;option.textContent=label;select.append(option);
-    const btn=document.createElement('button');btn.type='button';btn.className='sector-chip';btn.dataset.sector=code;btn.textContent=code;btn.setAttribute('aria-label',label);host.append(btn);
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='sector-chip';btn.dataset.sector=code;
+    btn.textContent=code;btn.setAttribute('aria-pressed','false');
+    btn.setAttribute('aria-label',tr('sectorOptionCount',{sector:code,count:numberText(count)}));
+    area.append(btn);
   }
-  if(sectorCodes.has(old))select.value=old;
   updateSectorSelect();
 }
-function applySectorFilter(){
-  const code=$('sectorBrowse').value;if(!sectorCodes.has(code))return;
-  selectedSectorFilter=code;resetNestPage();$('nests').scrollIntoView({behavior:'smooth',block:'start'});
+function showSector(sector,scroll=true){
+  const code=sectorLetter(sector)||'';
+  selectedSector=code;selectedSectorFilter=code;
+  updateSectorSelect();
+  resetNestPage();
+  if(scroll)$('sectors').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function updateSectorScope(){
   $('activeSectorScope').hidden=!selectedSectorFilter;
@@ -411,7 +433,7 @@ function renderGrid(){
   updateSectorScope();
 }
 function resetNestPage(){nestPage=1;renderGrid();}
-function resetFilters() { for (const id of ['nestSearch','seasonFilter','statusFilter','speciesFilter']) $(id).value=''; $('sortNests').value='latest'; $('followedOnly').checked=false;selectedSectorFilter='';resetNestPage(); }
+function resetFilters() { for (const id of ['nestSearch','seasonFilter','statusFilter','speciesFilter']) $(id).value=''; $('sortNests').value='latest'; $('followedOnly').checked=false;selectedSectorFilter='';selectedSector='';updateSectorSelect();resetNestPage(); }
 function setView(mode) {
   viewMode=mode;
   $('gridView').classList.toggle('view-active', mode==='grid');
@@ -456,11 +478,11 @@ function showNest(nest,updateHistory=true) {
       ${recordField(tr('nestId'),nest.id)}${recordField(tr('species'),speciesText(nest.species))}
       ${recordField(tr('eggsRelocated'),numberText(nest.egg_count))}${recordField(tr('responsible'),recordText(nest.warden_public_name) || tr('notPublished'))}
       ${recordField(tr('dateLaid'),dateText(nest.date_laid))}${recordField(tr('dateRelocated'),dateText(nest.date_relocated))}
-      ${recordField(tr('sectorFound'),recordText(nest.island_sector_found) || tr('notPublished'))}
+      ${recordField(tr('sectorFound'),locationText(nest.island_sector_found))}
       ${recordField(tr('expected'),estimatedLabel(nest))}${recordField(tr('firstEmergence'),dateText(nest.emergence_date))}
       ${recordField(tr('hatchDate'),dateText(nest.hatch_date))}${recordField(tr('excavationDate'),dateText(nest.excavation_date))}
     </div>
-    ${nest.island_sector_found ? `<p class="dialog-map-link"><a href="#sectors" data-jump-sector="${safe(nest.island_sector_found)}">${safe(tr('seeSector',{sector:locationText(nest.island_sector_found)}))} ↗</a></p>` : ''}
+    ${sectorLetter(nest.island_sector_found) ? `<p class="dialog-map-link"><a href="#sectors" data-jump-sector="${safe(sectorLetter(nest.island_sector_found))}">${safe(tr('seeSector',{sector:locationText(nest.island_sector_found)}))} ↗</a></p>` : ''}
     <h3 class="outcome-title">${tr('hatchingOutcomes')}</h3>
     <div class="outcome-grid"><div class="outcome-box"><strong>${rate(nest.hatched_eggs,nest.egg_count,hasAssessment)}</strong><span>${tr('hatchingSuccess')}</span></div><div class="outcome-box"><strong>${rate(nest.emerged_hatchlings,nest.egg_count,hasAssessment)}</strong><span>${tr('emergenceSuccess')}</span></div><div class="outcome-box"><strong>${goodNum(nest.released_hatchlings) ? numberText(nest.released_hatchlings) : tr('pending')}</strong><span>${tr('hatchlingsReleased')}</span></div><div class="outcome-box"><strong>${hasAssessment && goodNum(nest.hatched_eggs) ? numberText(nest.hatched_eggs) : tr('pending')}</strong><span>${tr('hatchedEggs')}</span></div></div>
     ${tagsPresent(nest) ? `<section class="mother-section"><h3>${tr('identifiedMother')}</h3><div class="dialog-details">
@@ -516,14 +538,6 @@ function renderActivity() {
   if (!activityHost) return;
   activityHost.innerHTML = events.length ? events.slice(0,4).map(e => `<button class="activity-item" type="button" data-activity-nest="${safe(e.id)}"><span class="activity-date">${dateText(e.date)}</span><strong>${safe(tr(e.label))}</strong><span>${safe(e.id)} · ${safe(speciesText(e.species))}</span><span class="activity-arrow" aria-hidden="true">↗</span></button>`).join('') : `<p class="activity-empty">${safe(tr('noActivity'))}</p>`;
 }
-function showSector(sector,scroll=true){
-  selectedSector=sector;
-  const code=String(sector||'').trim().toUpperCase();
-  const exact=sectorCodes.has(code);
-  if(exact){$('sectorBrowse').value=code;updateSectorSelect();}
-  $('sectorSelected').innerHTML=`<span class="sector-selected-dot">◎</span><div><strong>${exact?`${tr('sector')} ${safe(code)}`:safe(recordText(sector)||tr('sectorUnknown'))}</strong><span>${exact?tr('sectorExact'):tr('sectorGeneral')}</span></div>`;
-  if(scroll)$('sectors').scrollIntoView({behavior:'smooth',block:'start'});
-}
 function configureHeroArtwork(){
   if(!SITE.HERO_ART_URL)return;
   const host=$('heroArtwork');if(!host)return;
@@ -576,10 +590,13 @@ async function start() {
   $('seasonCompare').addEventListener('toggle',()=>{
     $('compareToggleLabel').textContent=tr($('seasonCompare').open?'compareCollapse':'compareExpand');
   });
-  $('sectorBrowse').addEventListener('change',()=>{updateSectorSelect();if($('sectorBrowse').value)showSector($('sectorBrowse').value,false);});
-  $('sectorQuickList').addEventListener('click',event=>{const b=event.target.closest('button[data-sector]');if(!b)return;$('sectorBrowse').value=b.dataset.sector;updateSectorSelect();showSector(b.dataset.sector,false);});
-  $('showSectorNests').addEventListener('click',applySectorFilter);
-  $('clearSectorFilter').addEventListener('click',()=>{selectedSectorFilter='';$('sectorBrowse').value='';updateSectorSelect();resetNestPage();});
+  $('sectorQuickList').addEventListener('click',event=>{
+    const b=event.target.closest('button[data-sector]');
+    if(b)showSector(b.dataset.sector,false);
+  });
+  $('showAllSectors').addEventListener('click',()=>showSector('',false));
+  $('showSectorNests').addEventListener('click',()=>$('nests').scrollIntoView({behavior:'smooth',block:'start'}));
+  $('clearSectorFilter').addEventListener('click',()=>showSector('',false));
   $('clearFilters').addEventListener('click',resetFilters);$('emptyClear').addEventListener('click',resetFilters);
   $('activityFeed')?.addEventListener('click',event=>{const button=event.target.closest('[data-activity-nest]');if(!button)return;const nest=allNests.find(n=>n.id===button.dataset.activityNest);if(nest)showNest(nest);});
   $('dialogContent').addEventListener('click',event=>{const link=event.target.closest('[data-jump-sector]');if(!link)return;event.preventDefault();closeNest();showSector(link.dataset.jumpSector);});

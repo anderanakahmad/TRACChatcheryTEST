@@ -467,6 +467,24 @@ Object.assign(ms,{
   compareCollapsedHint:'Pilihan: terokai perbezaan antara tahun jika anda berminat.',
   compareExpand:'Tunjukkan perbandingan',compareCollapse:'Sembunyikan perbandingan'
 });
+Object.assign(en,{
+ sectorDescriptionPublic:'Explore seven broad nesting areas around Pom Pom Island. Public records are grouped by sector letter; staff records retain finer field locations.',
+ sectorNotePublic:'The original field map still shows numbered subdivisions for reference. Public summaries use only A–G and do not publish nest GPS coordinates.',
+ mapFindPublic:'Field-reference map · visitor records use A–G',
+ allSectorSummary:'All island sectors',allSectorToggle:'All sectors ↺',sectorHeadingLetter:'Sector {letter}',sectorNestTotal:'{count} nests recorded',
+ sectorSelectedHint:'All sub-areas within this sector are combined in public records.',sectorOverviewHint:'Choose A–G below to explore broad nesting areas.',
+ sectorAllWithUnassigned:'Includes {n} older records without an A–G code.',sectorUnassigned:'Sector not specified',
+ browseSectorResults:'Browse all nest records ↗',viewSectorRecords:'View nests in sector {letter} ↗'
+});
+Object.assign(ms,{
+ sectorDescriptionPublic:'Terokai tujuh kawasan peneluran umum di sekitar Pulau Pom Pom. Rekod awam menggunakan huruf sektor; rekod kakitangan mengekalkan lokasi lebih terperinci.',
+ sectorNotePublic:'Peta rujukan lapangan asal masih mempunyai pecahan bernombor. Ringkasan awam hanya menggunakan A–G dan tidak menerbitkan koordinat GPS sarang.',
+ mapFindPublic:'Peta rujukan lapangan · rekod awam menggunakan A–G',
+ allSectorSummary:'Semua sektor pulau',allSectorToggle:'Semua sektor ↺',sectorHeadingLetter:'Sektor {letter}',sectorNestTotal:'{count} sarang direkodkan',
+ sectorSelectedHint:'Semua kawasan kecil dalam sektor ini digabungkan dalam rekod awam.',sectorOverviewHint:'Pilih A–G di bawah untuk meneroka kawasan peneluran umum.',
+ sectorAllWithUnassigned:'Termasuk {n} rekod lama tanpa kod A–G.',sectorUnassigned:'Sektor tidak dinyatakan',
+ browseSectorResults:'Lihat semua rekod sarang ↗',viewSectorRecords:'Lihat sarang di sektor {letter} ↗'
+});
 export const dictionaries={en,ms};
 const originalMalay={
   "North shore": "Pantai utara",

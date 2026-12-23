@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="./assets/theme-boot.js"></script>
-  <link rel="stylesheet" href="./assets/styles.css?v=v17-compact">
-  <script type="module" src="./assets/app.js?v=v17-compact"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=v17-sector-letter">
+  <script type="module" src="./assets/app.js?v=v17-sector-letter"></script>
 </head>
 <body>
   <div class="test-mode-strip" role="status"><strong data-i18n="testTitle">FIELD-TEST DEMO · FICTIONAL DATA ONLY</strong><span data-i18n="testDescription">New nest submissions require administrator approval. Demo changes stay on the same browser; phones do not sync.</span><a href="./testing.html" data-i18n="testingGuide">How testing works</a></div>
@@ -167,20 +167,28 @@
 
     <section class="sector-section section-spacing" id="sectors" aria-labelledby="sectorTitle"><div class="container sector-layout">
       <div class="sector-info"><span class="small-label" data-i18n="sectorKicker">03 / NESTING LOCATIONS</span><h2 id="sectorTitle"><span data-i18n="sectorHeading1">A sense of</span> <em data-i18n="sectorHeading2">place.</em></h2>
-      <p data-i18n="sectorDescription">The beach sectors help our wardens describe where a nest was found around Pom Pom Island without revealing precise GPS coordinates. Explore the sectors shown on the original TRACC reference map.</p>
-      <div class="sector-selected" id="sectorSelected" aria-live="polite"><span class="sector-selected-dot">◎</span><div><strong data-i18n="sectorDefault">Pom Pom Island sector map</strong><span data-i18n="sectorDefaultHint">Select a nest's “View on map” link to see its reported sector here.</span></div></div>
-      <div class="sector-explorer">
-        <h3 data-i18n="sectorExplorerHeading">Explore by beach sector</h3>
-        <p data-i18n="sectorExplorerIntro">Choose a generalized sector to see its public records. Exact GPS stays private.</p>
-        <label class="sector-select-label"><span data-i18n="selectSector">Select sector</span><select id="sectorBrowse" aria-label="Select sector" data-i18n-aria-label="selectSector"><option value="">All sectors</option></select></label>
-        <div class="sector-quick-list" id="sectorQuickList" role="group" aria-label="Sector codes" data-i18n-aria-label="sectorCodes"></div>
-        <div class="sector-explore-actions"><span id="sectorRecordCount" aria-live="polite"></span><button id="showSectorNests" class="btn btn-dark" type="button" disabled data-i18n="viewSectorNests">View nests in this sector</button></div>
+      <p data-i18n="sectorDescriptionPublic">Explore seven broad nesting areas around Pom Pom Island. Public records are grouped by sector letter while finer field references stay with wardens.</p>
+      <div class="sector-selected sector-summary" id="sectorSelected" aria-live="polite" aria-atomic="true">
+        <span class="sector-selected-dot" aria-hidden="true">◎</span>
+        <div class="sector-summary-body">
+          <strong id="sectorSelectedTitle" data-i18n="allSectorSummary">All island sectors</strong>
+          <span id="sectorSelectedCount" class="sector-total-count"></span>
+          <div id="sectorSpeciesCounts" class="sector-species-counts"></div>
+          <small id="sectorSelectedCaption" class="sector-selected-caption" data-i18n="sectorOverviewHint">Choose A–G below to explore generalized nesting areas.</small>
+        </div>
       </div>
-      <p class="sector-note" data-i18n="sectorNote">Sector labels are generalized site references, not pinpoint nest locations. The background image is TRACC's supplied sector reference, reproduced without altering boundaries.</p>
-      <a href="#nests" class="btn btn-dark"><span data-i18n="browseNests">Browse nests</span> <span aria-hidden="true">↗</span></a></div>
+      <div class="sector-explorer">
+        <div class="sector-quick-list" id="sectorQuickList" role="group" aria-label="Island sectors A to G" data-i18n-aria-label="sectorCodes"></div>
+        <div class="sector-explore-actions">
+          <button type="button" id="showAllSectors" class="sector-all-button is-active" data-i18n="allSectorToggle" aria-pressed="true">All sectors ↺</button>
+          <button type="button" id="showSectorNests" class="btn btn-dark" data-i18n="browseSectorResults">Browse nest records ↗</button>
+        </div>
+      </div>
+      <p class="sector-note" data-i18n="sectorNotePublic">The original field map contains numbered subdivisions. Public summaries use only A–G and never display nest GPS coordinates.</p>
+      </div>
       <div class="sector-map-card"><div class="sector-map-top"><span data-i18n="mapKicker">TRACC FIELD REFERENCE / POM POM ISLAND</span><span data-i18n="north">North ↑</span></div>
       <a href="./assets/pom-pom-sector-map.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the Pom Pom Island nesting sector map in full size" data-i18n-aria-label="mapOpen"><img src="./assets/pom-pom-sector-map.jpg" loading="lazy" alt="Pom Pom Island nesting sector reference map with labelled beach sectors A1 through G2 and north arrow" data-i18n-alt="mapAlt"></a>
-      <div class="sector-map-footer"><span data-i18n="mapFind">Find your sector code on the map</span><span data-i18n="mapEnlarge">Tap to enlarge ↗</span></div></div>
+      <div class="sector-map-footer"><span data-i18n="mapFindPublic">Field-reference map · public records use A–G</span><span data-i18n="mapEnlarge">Tap to enlarge ↗</span></div></div>
     </div></section>
 
     <section class="how-section section-spacing" id="how-it-works"><div class="container"><div class="section-topline"><span class="small-label" data-i18n="howKicker">04 / UNDERSTANDING THE DATA</span><span class="section-topline-rule"></span></div><div class="how-heading"><h2><span data-i18n="howHeading1">From sand to</span> <em data-i18n="howHeading2">sea.</em></h2><p data-i18n="howDescription">What happens after a nest enters the hatchery?</p></div><div class="steps"><article class="step"><span class="step-num">01</span><div class="step-icon">◌</div><h3 data-i18n="step1">Nest relocation</h3><p data-i18n="step1Body">Wardens record the relocation date, species, and number of eggs transferred to the hatchery.</p></article><article class="step"><span class="step-num">02</span><div class="step-icon">◔</div><h3 data-i18n="step2">Incubating &amp; Emergence Soon</h3><p data-i18n="step2Body">From day 50 to day 60 after relocation, a still-incubating nest is labelled “Emergence Soon” as an estimated monitoring phase. Only wardens can confirm actual emergence, subject to approval.</p></article><article class="step"><span class="step-num">03</span><div class="step-icon">✳</div><h3 data-i18n="step3">Emergence</h3><p data-i18n="step3Body">When hatchlings emerge, wardens record observed dates and numbers rather than predicting outcomes.</p></article><article class="step"><span class="step-num">04</span><div class="step-icon">↗</div><h3 data-i18n="step4">Excavation & results</h3><p data-i18n="step4Body">After appropriate monitoring and nest excavation, confirmed hatching and emergence outcomes can be published.</p></article></div><p class="method-note"><strong data-i18n="ratesHeading">About the rates:</strong> <span data-i18n="ratesBody">Hatching success is displayed as confirmed hatched eggs ÷ eggs relocated, and emergence success as hatchlings emerged ÷ eggs relocated. Both are shown only when counts have been verified after nest excavation.</span></p></div></section>
