@@ -29,10 +29,10 @@ const locale=()=>language==='ms'?'ms-MY':'en-GB';
 const speciesText=s=>tr(({'Green turtle':'green','Hawksbill turtle':'hawksbill','Olive ridley turtle':'olive','Other / unconfirmed':'otherSpecies'})[s]||'unclassified');
 const recordText=s=>localizeRecordText(language,s);
 const sectorLetter=value=>{
-  const match=/^\\s*([A-G])(?:[1-9])?\\s*$/i.exec(String(value||''));
+  const match=/^\s*([A-G])(?:[1-9])?\s*$/i.exec(String(value||''));
   return match?match[1].toUpperCase():null;
 };
-const locationText=s=>sectorLetter(s)?tr('sectorActive',{sector:sectorLetter(s)}):tr('sectorUnassigned');
+const locationText=s=>sectorLetter(s)?tr('sectorHeadingLetter',{letter:sectorLetter(s)}):tr('sectorUnassigned');
 let selectedSector=null;
 let selectedSectorFilter='';
 let loadFailed=false;
