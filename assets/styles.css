@@ -885,3 +885,57 @@ html[data-theme="dark"] .sector-all-button{background:#274749;border-color:#426f
 html[data-theme="dark"] .sector-all-button.is-active{background:#b8e4ba;border-color:#b8e4ba;color:#133d3a}
 @media(max-width:640px){.sector-explore-actions .btn{flex:1}.sector-all-button{flex:1}}
 @media(max-width:390px){.sector-quick-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* V18a — Editorial polish: consistent vertical rhythm, readable line lengths and
+   restrained hierarchy. Keeps the existing marine colour palette and art. */
+.section-spacing{padding-block:clamp(58px,6vw,86px)}
+.section-topline{gap:12px}
+.section-topline .small-label{letter-spacing:.105em;line-height:1.45}
+.section-heading{align-items:start;margin:clamp(20px,2.7vw,32px) 0 clamp(22px,3vw,34px)}
+.section-heading h2,.story-copy h2,.how-heading h2,.sector-info h2{
+  line-height:1.13;letter-spacing:-.04em;text-wrap:balance;
+}
+.section-heading p,.story-copy p,.how-heading p,.sector-info>p{
+  max-width:60ch;line-height:1.72;font-size:clamp(13px,1.15vw,15px);
+}
+.story-copy p{line-height:1.72}
+.sector-info>p{margin-top:15px;margin-bottom:24px}
+.sector-summary-body>strong{font-size:17px;letter-spacing:-.01em}
+.sector-selected-caption{max-width:48ch}
+.status-overview{margin:20px 0 16px}
+.status-overview-heading{margin-bottom:10px}
+.status-overview-heading>span:last-child{max-width:47ch;line-height:1.5}
+.filters{gap:10px;padding:12px 14px}
+.filter-wrap select,.nest-sort select{min-height:43px}
+.result-row{margin-top:18px;margin-bottom:15px}
+.nest-grid{row-gap:20px;column-gap:20px}
+.nest-card .card-title{line-height:1.16;letter-spacing:-.032em}
+.nest-card .card-species{line-height:1.48;font-size:12px}
+.nest-card .card-meta-label{font-size:10px;line-height:1.4;letter-spacing:.008em}
+.nest-card .card-meta-value{line-height:1.4}
+.nest-card .card-detail-row{gap:9px}
+.nest-card .card-footer{line-height:1.45}
+.impact-chart-head p,.impact-method,.compare-disclaimer,.sector-note{
+  line-height:1.65;
+}
+.impact-method{max-width:104ch;margin-inline:auto}
+.how-heading{margin-top:26px;margin-bottom:28px}
+.step p{line-height:1.65}
+.nest-pagination{margin-top:23px}
+html[data-theme="dark"] .section-heading p,
+html[data-theme="dark"] .how-heading p,
+html[data-theme="dark"] .story-copy p,
+html[data-theme="dark"] .sector-info>p{color:#b8d1ca}
+@media(max-width:760px){
+  .section-spacing{padding-block:clamp(48px,8vw,64px)}
+  .section-heading{margin:22px 0 23px}
+  .section-heading h2,.story-copy h2,.how-heading h2,.sector-info h2{
+    line-height:1.13;letter-spacing:-.035em;
+  }
+  .section-heading p,.story-copy p,.how-heading p,.sector-info>p{font-size:14px;line-height:1.66}
+  .status-overview{margin:17px 0 13px}
+  .result-row{margin-top:16px}
+  .nest-grid{gap:14px}
+  .nest-card .card-meta-label{font-size:11px}
+  .nest-card .card-meta-value{font-size:13px}
+}
