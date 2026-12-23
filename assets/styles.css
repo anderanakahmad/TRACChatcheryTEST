@@ -798,3 +798,40 @@ html[data-theme="dark"] .sector-chip.is-active{background:#b7e1b4;color:#123c3c;
 html[data-theme="dark"] .active-sector-scope{background:#214649;color:#e1f4e8;border-color:#416967}
 html[data-theme="dark"] .active-sector-scope button{background:#12373d;color:#e1f7ea;border-color:#76a49c}
 @media(max-width:620px){.sector-explorer{padding:15px}.sector-quick-list{gap:6px}}
+
+/* V16d: subtle interaction + mobile/accessibility finish */
+#impact,#sectors,#nests{scroll-margin-top:90px}
+.status-overview .phase-chip:focus-visible,
+.sector-explorer .sector-chip:focus-visible,
+.sector-explorer select:focus-visible,
+.compare-controls select:focus-visible,
+.sector-explore-actions button:focus-visible,
+.active-sector-scope button:focus-visible,
+.nest-grid .nest-card:focus-visible{
+  outline:3px solid #e1b15f;outline-offset:3px
+}
+.nest-card .card-footer>span:last-child{display:inline-block;transition:transform .2s ease}
+.nest-card:hover .card-footer>span:last-child,
+.nest-card:focus-visible .card-footer>span:last-child{transform:translate(3px,-3px)}
+.sector-chip,.active-sector-scope button{transition:background-color .15s,border-color .15s,transform .15s}
+.sector-chip:hover{transform:translateY(-1px)}
+.status-quick-filters{scrollbar-color:#a6c9b9 transparent}
+.sector-map-card img{display:block;max-width:100%;height:auto}
+.nest-dialog .dialog-shell{max-width:min(95vw,980px)}
+.empty-state .empty-nest-art{border:0;box-shadow:none}
+html[data-theme="dark"] .empty-state .empty-nest-art{filter:drop-shadow(0 8px 12px #051e252e)}
+@media(max-width:700px){
+  #impact,#sectors,#nests{scroll-margin-top:65px}
+  .status-overview-heading{align-items:flex-start}
+  .filters{gap:11px}
+  .sector-explore-actions .btn{width:100%;justify-content:center}
+  .sector-quick-list{max-height:158px;overflow-y:auto;padding:3px}
+  .nest-card{touch-action:manipulation}
+}
+@media(prefers-reduced-motion:reduce){
+  .nest-card .card-footer>span:last-child,
+  .sector-chip,.active-sector-scope button{transition:none}
+  .nest-card:hover .card-footer>span:last-child,
+  .nest-card:focus-visible .card-footer>span:last-child,.sector-chip:hover{transform:none}
+  html{scroll-behavior:auto}
+}
