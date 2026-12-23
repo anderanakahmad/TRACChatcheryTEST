@@ -457,6 +457,8 @@ Object.assign(ms,{
  compareCoverage:'Jumlah pelepasan hanya merangkumi hasil sarang yang direkodkan. Peratus perubahan dipaparkan hanya apabila semua sarang bagi kedua-dua musim mempunyai rekod pelepasan.',
  compareSameSeason:'Pilih dua musim berbeza untuk perbandingan.',compareDocumented:'{known}/{total} sarang direkodkan'
 });
+Object.assign(en,{sectorExplorerHeading:'Explore nests by beach sector',sectorExplorerIntro:'Select a generalized sector to find its public nest records. Exact nest coordinates remain private.',selectSector:'Select a sector',allSectorCodes:'All island sectors',sectorCodes:'Island sector codes',sectorOptionCount:'Sector {sector} · {count} nests',sectorSelectPrompt:'Choose a sector above',viewSectorNests:'View nests in this sector',sectorActive:'Browsing sector {sector}',clearSector:'Clear sector'});
+Object.assign(ms,{sectorExplorerHeading:'Terokai sarang mengikut sektor pantai',sectorExplorerIntro:'Pilih sektor umum untuk melihat rekod sarang awam. Koordinat tepat kekal sulit.',selectSector:'Pilih sektor',allSectorCodes:'Semua sektor pulau',sectorCodes:'Kod sektor pulau',sectorOptionCount:'Sektor {sector} · {count} sarang',sectorSelectPrompt:'Pilih sektor di atas',viewSectorNests:'Lihat sarang di sektor ini',sectorActive:'Meneroka sektor {sector}',clearSector:'Kosongkan sektor'});
 export const dictionaries={en,ms};
 const originalMalay={
   "North shore": "Pantai utara",

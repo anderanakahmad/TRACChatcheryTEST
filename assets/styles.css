@@ -773,3 +773,28 @@ html[data-theme="dark"] .compare-coverage{color:#aaccc0}
 @media(max-width:900px){.compare-results{grid-template-columns:1fr}.compare-metric-head{min-height:0}}
 @media(max-width:620px){.season-compare{padding:18px}.compare-header{gap:15px}.compare-controls{width:100%;gap:7px}.compare-controls label{min-width:0;flex:1}}
 @media(prefers-reduced-motion:reduce){.compare-bar-fill{transition:none}}
+
+/* V16c - privacy-first clickable sector labels (reference image remains non-georeferenced) */
+.sector-explorer{margin:20px 0;padding:18px;border:1px solid #cadecf;border-radius:17px;background:#f0f7f1}
+.sector-explorer h3{font-size:18px;margin:0 0 7px;color:#1b514b}
+.sector-explorer p{font-size:12px;line-height:1.6;margin:0 0 15px;color:#608073}
+.sector-select-label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:800;color:#245e52}
+.sector-select-label select{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid #b8d5c7;background:#fffefa;color:#215149;font:inherit}
+.sector-quick-list{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.sector-chip{min-height:36px;min-width:40px;padding:7px 10px;border:1px solid #bbd7c7;border-radius:9px;background:#fffefa;color:#276456;font-size:12px;font-weight:850;cursor:pointer}
+.sector-chip:hover{background:#daf2e5;border-color:#7bb49d}
+.sector-chip.is-active{background:#185c55;color:#f1fff0;border-color:#185c55}
+.sector-explore-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 14px;font-size:12px;color:#537f74}
+.sector-explore-actions .btn:disabled{opacity:.48;cursor:not-allowed}
+.active-sector-scope{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 16px;margin-bottom:14px;background:#dcefe4;border:1px solid #b8d8c4;border-radius:12px;color:#255b4f;font-size:13px;font-weight:800}
+.active-sector-scope[hidden]{display:none!important}
+.active-sector-scope button{border:1px solid #8ebca5;border-radius:99px;padding:8px 11px;background:#fff;color:#215a4d;font:inherit;font-size:11px;cursor:pointer}
+html[data-theme="dark"] .sector-explorer{background:#1b3e42;border-color:#416367}
+html[data-theme="dark"] .sector-explorer h3{color:#e8f9ee}
+html[data-theme="dark"] .sector-explorer p,html[data-theme="dark"] .sector-explore-actions,html[data-theme="dark"] .sector-select-label{color:#bad9ca}
+html[data-theme="dark"] .sector-select-label select{background:#13333a;border-color:#426565;color:#e8faed}
+html[data-theme="dark"] .sector-chip{background:#29494b;color:#dff3e6;border-color:#416c65}
+html[data-theme="dark"] .sector-chip.is-active{background:#b7e1b4;color:#123c3c;border-color:#b7e1b4}
+html[data-theme="dark"] .active-sector-scope{background:#214649;color:#e1f4e8;border-color:#416967}
+html[data-theme="dark"] .active-sector-scope button{background:#12373d;color:#e1f7ea;border-color:#76a49c}
+@media(max-width:620px){.sector-explorer{padding:15px}.sector-quick-list{gap:6px}}

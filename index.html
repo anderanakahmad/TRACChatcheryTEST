@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="./assets/theme-boot.js"></script>
-  <link rel="stylesheet" href="./assets/styles.css?v=v16b-year-compare">
-  <script type="module" src="./assets/app.js?v=v16b-year-compare"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=v16c-sector">
+  <script type="module" src="./assets/app.js?v=v16c-sector"></script>
 </head>
 <body>
   <div class="test-mode-strip" role="status"><strong data-i18n="testTitle">FIELD-TEST DEMO · FICTIONAL DATA ONLY</strong><span data-i18n="testDescription">New nest submissions require administrator approval. Demo changes stay on the same browser; phones do not sync.</span><a href="./testing.html" data-i18n="testingGuide">How testing works</a></div>
@@ -136,6 +136,7 @@
           <label class="filter-wrap"><span class="sr-only" data-i18n="filterSpecies">Filter by species</span><select id="speciesFilter"><option value="" data-i18n="allSpecies">All species</option></select></label>
           <button class="filter-clear" id="clearFilters" type="button" data-i18n="clear">Clear filters</button>
         </div>
+        <div class="active-sector-scope" id="activeSectorScope" hidden><span id="sectorScopeText"></span><button id="clearSectorFilter" type="button" data-i18n="clearSector">Clear sector</button></div>
         <div class="result-row"><span id="resultCount" aria-live="polite" data-i18n="loadingNests">Loading nests…</span><div class="result-tools"><label class="followed-filter"><input type="checkbox" id="followedOnly"> <span data-i18n="followedOnly">Show followed nests only</span></label><label class="nest-sort"><span data-i18n="sortBy">Sort by</span> <select id="sortNests" aria-label="Sort nests" data-i18n-aria-label="sortNests"><option value="latest" data-i18n="latest">Latest relocated</option><option value="soon" data-i18n="soon">Emerging soon</option></select></label><div class="view-switch" role="group" aria-label="Nest display style" data-i18n-aria-label="viewStyle"><button type="button" id="gridView" aria-pressed="true" class="view-active" title="Grid layout" data-i18n-title="gridStyle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg><span data-i18n="grid">Grid</span></button><button type="button" id="listView" aria-pressed="false" title="List layout" data-i18n-title="listStyle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12"/><rect x="3" y="4" width="3" height="3" rx=".6"/><rect x="3" y="11" width="3" height="3" rx=".6"/><rect x="3" y="18" width="3" height="3" rx=".6"/></svg><span data-i18n="list">List</span></button></div></div></div>
         <div class="nest-grid" id="nestGrid" aria-live="polite" tabindex="-1"></div>
         <nav class="nest-pagination" id="nestPagination" aria-label="Nest record pages" data-i18n-aria-label="paginationNavigation" hidden>
@@ -158,6 +159,13 @@
       <div class="sector-info"><span class="small-label" data-i18n="sectorKicker">03 / NESTING LOCATIONS</span><h2 id="sectorTitle"><span data-i18n="sectorHeading1">A sense of</span> <em data-i18n="sectorHeading2">place.</em></h2>
       <p data-i18n="sectorDescription">The beach sectors help our wardens describe where a nest was found around Pom Pom Island without revealing precise GPS coordinates. Explore the sectors shown on the original TRACC reference map.</p>
       <div class="sector-selected" id="sectorSelected" aria-live="polite"><span class="sector-selected-dot">◎</span><div><strong data-i18n="sectorDefault">Pom Pom Island sector map</strong><span data-i18n="sectorDefaultHint">Select a nest's “View on map” link to see its reported sector here.</span></div></div>
+      <div class="sector-explorer">
+        <h3 data-i18n="sectorExplorerHeading">Explore by beach sector</h3>
+        <p data-i18n="sectorExplorerIntro">Choose a generalized sector to see its public records. Exact GPS stays private.</p>
+        <label class="sector-select-label"><span data-i18n="selectSector">Select sector</span><select id="sectorBrowse" aria-label="Select sector" data-i18n-aria-label="selectSector"><option value="">All sectors</option></select></label>
+        <div class="sector-quick-list" id="sectorQuickList" role="group" aria-label="Sector codes" data-i18n-aria-label="sectorCodes"></div>
+        <div class="sector-explore-actions"><span id="sectorRecordCount" aria-live="polite"></span><button id="showSectorNests" class="btn btn-dark" type="button" disabled data-i18n="viewSectorNests">View nests in this sector</button></div>
+      </div>
       <p class="sector-note" data-i18n="sectorNote">Sector labels are generalized site references, not pinpoint nest locations. The background image is TRACC's supplied sector reference, reproduced without altering boundaries.</p>
       <a href="#nests" class="btn btn-dark"><span data-i18n="browseNests">Browse nests</span> <span aria-hidden="true">↗</span></a></div>
       <div class="sector-map-card"><div class="sector-map-top"><span data-i18n="mapKicker">TRACC FIELD REFERENCE / POM POM ISLAND</span><span data-i18n="north">North ↑</span></div>
