@@ -835,3 +835,26 @@ html[data-theme="dark"] .empty-state .empty-nest-art{filter:drop-shadow(0 8px 12
   .nest-card:focus-visible .card-footer>span:last-child,.sector-chip:hover{transform:none}
   html{scroll-behavior:auto}
 }
+
+/* V17 - seasonal comparison is optional and collapsed by default */
+.season-compare.season-compare-compact{padding:0;overflow:hidden;margin-top:27px}
+.season-compare-compact .compare-summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:17px;flex-wrap:wrap;padding:22px 26px;cursor:pointer;border-radius:inherit}
+.season-compare-compact .compare-summary::-webkit-details-marker{display:none}
+.season-compare-compact .compare-summary::marker{content:''}
+.season-compare-compact .compare-summary:hover{background:#eff8f0}
+.season-compare-compact .compare-summary:focus-visible{outline:3px solid #daa453;outline-offset:-4px}
+.season-compare-compact .compare-summary-copy{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.season-compare-compact .compare-summary-copy strong{font-family:Outfit,system-ui,sans-serif;font-size:clamp(20px,2vw,26px);letter-spacing:-.035em;color:#174b48}
+.season-compare-compact .compare-summary-copy>span:last-child{font-size:12px;font-weight:500;color:#618176;line-height:1.5}
+.season-compare-compact .compare-summary-action{display:flex;gap:12px;align-items:center;font-size:12px;color:#145b53;font-weight:800;white-space:nowrap}
+.season-compare-compact .compare-chevron{width:31px;height:31px;border:1px solid #bedccc;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;transition:transform .2s}
+.season-compare-compact[open] .compare-chevron{transform:rotate(180deg)}
+.season-compare-compact .compare-expanded{padding:0 26px 25px;border-top:1px solid #cce3d5}
+.season-compare-compact .compare-header{padding-top:20px}
+html[data-theme="dark"] .season-compare-compact .compare-summary:hover{background:#204b49}
+html[data-theme="dark"] .season-compare-compact .compare-summary-copy strong{color:#effaf0}
+html[data-theme="dark"] .season-compare-compact .compare-summary-copy>span:last-child,html[data-theme="dark"] .season-compare-compact .compare-summary-action{color:#bde5d2}
+html[data-theme="dark"] .season-compare-compact .compare-chevron{border-color:#517871}
+html[data-theme="dark"] .season-compare-compact .compare-expanded{border-color:#3e6860}
+@media(max-width:650px){.season-compare-compact .compare-summary{padding:17px}.season-compare-compact .compare-summary-action{width:100%;justify-content:space-between}.season-compare-compact .compare-expanded{padding:0 17px 18px}}
+@media(prefers-reduced-motion:reduce){.season-compare-compact .compare-chevron{transition:none}}

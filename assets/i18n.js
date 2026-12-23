@@ -459,6 +459,14 @@ Object.assign(ms,{
 });
 Object.assign(en,{sectorExplorerHeading:'Explore nests by beach sector',sectorExplorerIntro:'Select a generalized sector to find its public nest records. Exact nest coordinates remain private.',selectSector:'Select a sector',allSectorCodes:'All island sectors',sectorCodes:'Island sector codes',sectorOptionCount:'Sector {sector} · {count} nests',sectorSelectPrompt:'Choose a sector above',viewSectorNests:'View nests in this sector',sectorActive:'Browsing sector {sector}',clearSector:'Clear sector'});
 Object.assign(ms,{sectorExplorerHeading:'Terokai sarang mengikut sektor pantai',sectorExplorerIntro:'Pilih sektor umum untuk melihat rekod sarang awam. Koordinat tepat kekal sulit.',selectSector:'Pilih sektor',allSectorCodes:'Semua sektor pulau',sectorCodes:'Kod sektor pulau',sectorOptionCount:'Sektor {sector} · {count} sarang',sectorSelectPrompt:'Pilih sektor di atas',viewSectorNests:'Lihat sarang di sektor ini',sectorActive:'Meneroka sektor {sector}',clearSector:'Kosongkan sektor'});
+Object.assign(en,{
+  compareCollapsedHint:'Optional: explore year-to-year differences when you are interested.',
+  compareExpand:'Show comparison',compareCollapse:'Hide comparison'
+});
+Object.assign(ms,{
+  compareCollapsedHint:'Pilihan: terokai perbezaan antara tahun jika anda berminat.',
+  compareExpand:'Tunjukkan perbandingan',compareCollapse:'Sembunyikan perbandingan'
+});
 export const dictionaries={en,ms};
 const originalMalay={
   "North shore": "Pantai utara",

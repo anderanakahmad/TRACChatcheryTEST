@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="./assets/theme-boot.js"></script>
-  <link rel="stylesheet" href="./assets/styles.css?v=v16d-polish">
-  <script type="module" src="./assets/app.js?v=v16c-sector"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=v17-compact">
+  <script type="module" src="./assets/app.js?v=v17-compact"></script>
 </head>
 <body>
   <div class="test-mode-strip" role="status"><strong data-i18n="testTitle">FIELD-TEST DEMO · FICTIONAL DATA ONLY</strong><span data-i18n="testDescription">New nest submissions require administrator approval. Demo changes stay on the same browser; phones do not sync.</span><a href="./testing.html" data-i18n="testingGuide">How testing works</a></div>
@@ -99,13 +99,23 @@
             <p class="chart-note" id="trendNote" data-i18n="trendChoose">Select a season for monthly nest counts, or choose all seasons for yearly counts.</p>
           </section>
         </div>
-        <section class="season-compare" aria-labelledby="compareTitle">
-          <div class="compare-header"><div><span class="small-label" data-i18n="compareKicker">EXPLORE THE YEARS</span><h3 id="compareTitle" data-i18n="compareTitle">Compare nesting seasons</h3>
-            <p data-i18n="compareDescription">Compare documented nest counts, relocated eggs and hatchling releases between years.</p></div>
-            <div class="compare-controls"><label><span data-i18n="compareFirstSeason">First season</span><select id="compareYearA" aria-label="First comparison year" data-i18n-aria-label="compareFirstSeason"></select></label><span class="compare-vs" aria-hidden="true">VS</span><label><span data-i18n="compareSecondSeason">Second season</span><select id="compareYearB" aria-label="Second comparison year" data-i18n-aria-label="compareSecondSeason"></select></label></div>
-          </div><div id="compareResults" class="compare-results" aria-live="polite"></div>
-          <p id="compareDisclaimer" class="compare-disclaimer" data-i18n="compareCoverage">Documented release counts only; compare coverage before interpreting a change.</p>
-        </section>
+        <details class="season-compare season-compare-compact" id="seasonCompare" aria-labelledby="compareTitle">
+          <summary class="compare-summary">
+            <span class="compare-summary-copy">
+              <span class="small-label" data-i18n="compareKicker">EXPLORE THE YEARS</span>
+              <strong id="compareTitle" data-i18n="compareTitle">Compare nesting seasons</strong>
+              <span data-i18n="compareCollapsedHint">Optional: explore how nest records and hatchling releases vary between years.</span>
+            </span>
+            <span class="compare-summary-action"><span id="compareToggleLabel" data-i18n="compareExpand">Show comparison</span><span class="compare-chevron" aria-hidden="true">⌄</span></span>
+          </summary>
+          <div class="compare-expanded">
+            <div class="compare-header"><p data-i18n="compareDescription">Compare documented nest counts, relocated eggs and hatchling releases between years.</p>
+              <div class="compare-controls"><label><span data-i18n="compareFirstSeason">First season</span><select id="compareYearA" aria-label="First comparison year" data-i18n-aria-label="compareFirstSeason"></select></label><span class="compare-vs" aria-hidden="true">VS</span><label><span data-i18n="compareSecondSeason">Second season</span><select id="compareYearB" aria-label="Second comparison year" data-i18n-aria-label="compareSecondSeason"></select></label></div>
+            </div>
+            <div id="compareResults" class="compare-results" aria-live="polite"></div>
+            <p id="compareDisclaimer" class="compare-disclaimer" data-i18n="compareCoverage">Documented release counts only; compare coverage before interpreting a change.</p>
+          </div>
+        </details>
         <p class="impact-method" data-i18n="impactMethod">*Hatchlings released include healthy and deformed hatchlings released before excavation, plus live hatchlings recovered and released during excavation, when documented and reviewed. Missing counts are not treated as zero. Season = calendar year of nest relocation; only approved records appear in these statistics.</p>
       </div>
     </section>

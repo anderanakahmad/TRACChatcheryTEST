@@ -1,6 +1,6 @@
 import { loadNests, isDemo, isLive } from './api.js';
 import { SITE } from './config.js?v=incubating-v14';
-import {translate,localizeRecordText} from './i18n.js?v=v16c-sector';
+import {translate,localizeRecordText} from './i18n.js?v=v17-compact';
 import {createQrSvg} from './qr.js';
 import {daysSinceRelocation,displayPhase} from './phase.js';
 import {initThemeToggle} from './theme.js?v=8-bm';
@@ -545,6 +545,7 @@ async function start() {
   $('languageSwitch').addEventListener('click',()=>{
     language=language==='en'?'ms':'en';saveStored('tracc_language',language);
     applyLanguage();
+    $('compareToggleLabel').textContent=tr($('seasonCompare').open?'compareCollapse':'compareExpand');
     if(loadFailed){output('resultCount',tr('recordsUnavailable'));output('dataLabel',tr('dataUnavailable'));}
     else {fillFilters();populateComparisonYears();renderSectorExplorer();renderStats();renderGrid();renderActivity();}
     if(selectedSector!==null)showSector(selectedSector,false);
@@ -572,6 +573,9 @@ async function start() {
   });
   for (const id of ['statSeasonFilter','statSpeciesFilter']) $(id).addEventListener('change',renderStats);
   for(const id of ['compareYearA','compareYearB'])$(id).addEventListener('change',renderSeasonCompare);
+  $('seasonCompare').addEventListener('toggle',()=>{
+    $('compareToggleLabel').textContent=tr($('seasonCompare').open?'compareCollapse':'compareExpand');
+  });
   $('sectorBrowse').addEventListener('change',()=>{updateSectorSelect();if($('sectorBrowse').value)showSector($('sectorBrowse').value,false);});
   $('sectorQuickList').addEventListener('click',event=>{const b=event.target.closest('button[data-sector]');if(!b)return;$('sectorBrowse').value=b.dataset.sector;updateSectorSelect();showSector(b.dataset.sector,false);});
   $('showSectorNests').addEventListener('click',applySectorFilter);
