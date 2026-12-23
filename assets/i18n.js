@@ -495,6 +495,8 @@ Object.assign(ms,{
   browsePrevious:'← Sebelumnya',browseNext:'Seterusnya →',
   browseNestCount:'Sarang {index} daripada {count}',browseOutsideResults:'Di luar tapisan semasa'
 });
+Object.assign(en,{mapKickerPublic:'POM POM ISLAND / NESTING AREAS',mapFindSimple:'Nesting sectors A–G',mapAlt:'Illustrated public map of Pom Pom Island with seven broad nesting sectors A–G, north pointing upwards.'});
+Object.assign(ms,{mapKickerPublic:'PULAU POM POM / KAWASAN PENELURAN',mapFindSimple:'Sektor peneluran A–G',mapAlt:'Peta ilustrasi awam Pulau Pom Pom dengan tujuh sektor peneluran umum A–G dan arah utara.'});
 export const dictionaries={en,ms};
 const originalMalay={
   "North shore": "Pantai utara",

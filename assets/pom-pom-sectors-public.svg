@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 900" role="img" aria-labelledby="mt md">
+<title id="mt">Pom Pom Island — nesting sectors A through G</title><desc id="md">Illustrated visitor map respecting the seven broad sector positions from the confirmed TRACC field reference. No numbered subdivisions or nest locations.</desc>
+<defs>
+<radialGradient id="sea"><stop stop-color="#258e98"/><stop offset=".62" stop-color="#126f80"/><stop offset="1" stop-color="#092f42"/></radialGradient>
+<linearGradient id="reef" x2=".9" y2=".8"><stop stop-color="#96e4d2"/><stop offset=".56" stop-color="#43b4ba"/><stop offset="1" stop-color="#2790a5"/></linearGradient>
+<linearGradient id="land" x2="1" y2="1"><stop stop-color="#91ae7c"/><stop offset=".5" stop-color="#678e65"/><stop offset="1" stop-color="#acc28f"/></linearGradient>
+<pattern id="leaves" width="34" height="32" patternUnits="userSpaceOnUse"><ellipse cx="8" cy="11" rx="9" ry="5" transform="rotate(-25 8 11)" fill="#225f50" opacity=".3"/><ellipse cx="24" cy="24" rx="10" ry="5" transform="rotate(30 24 24)" fill="#d0dba1" opacity=".38"/><circle cx="20" cy="5" r="2.4" fill="#194e49" opacity=".35"/></pattern>
+<clipPath id="coast"><path d="M394 61 C345 46 304 62 270 85 C232 110 219 146 193 163 C166 183 157 224 141 260 C127 300 118 321 110 357 C98 399 99 441 89 477 C77 520 78 572 76 615 C75 664 65 697 76 726 C82 744 109 748 145 756 C194 776 222 792 265 807 C326 845 395 855 450 826 C499 809 539 783 559 743 C576 710 566 658 556 610 C544 559 538 512 534 468 C526 409 519 355 508 309 C496 260 471 191 445 137 C426 98 412 73 394 61Z"/></clipPath>
+<clipPath id="interior"><path d="M188 349 C225 319 254 298 301 310 C349 313 393 347 414 410 C434 457 451 519 450 573 C450 634 417 667 365 678 C307 694 244 667 195 633 C159 617 128 574 131 509 C130 441 147 381 188 349Z"/></clipPath>
+</defs>
+<rect width="620" height="900" fill="url(#sea)"/>
+<path d="M365 21 C228 -9 136 77 108 185 C70 289 45 415 42 539 C29 642 15 736 86 796 C180 867 339 915 471 868 C566 835 608 746 597 647 C587 553 584 397 552 285 C520 172 459 57 365 21Z" fill="#7fd5d0" opacity=".22"/>
+<path d="M383 42 C254 12 169 94 134 191 C105 283 85 387 65 506 C50 609 44 720 91 759 C177 836 330 893 455 845 C548 807 584 744 574 649 C560 560 562 412 531 300 C502 196 459 71 383 42Z" fill="url(#reef)" opacity=".92"/>
+<path d="M375 30 C252 11 161 93 130 196 C96 287 78 391 62 495 C47 618 33 723 96 785 C193 859 334 891 465 846 C554 810 583 730 577 637" fill="none" stroke="#c9f4e8" stroke-width="3" opacity=".58" stroke-dasharray="15 14"/>
+<g clip-path="url(#coast)">
+<rect x="40" y="45" width="545" height="821" fill="#b6dcb9"/>
+<!-- Coarse sectors retain the same order and boundary junctions as the field reference. -->
+<path d="M35 574 L156 571 L191 616 L281 652 L370 653 L444 574 L580 573 L590 885 L30 885Z" fill="#a8dab7"/>
+<path d="M397 46 L299 327 L255 320 L216 306 L184 337 L151 344 L116 318 L87 318 L112 201 L181 103 L286 42Z" fill="#f5e5b8"/>
+<path d="M393 50 L484 126 L532 252 L543 306 L370 421 L349 388 L323 365 L299 327Z" fill="#d5e99d"/>
+<path d="M544 299 L583 573 L450 574 L418 475 L389 452 L370 421Z" fill="#f1d4a3"/>
+<path d="M106 319 L151 344 L184 337 L162 411 L120 460 L76 448Z" fill="#d3c3df"/>
+<path d="M78 442 L120 460 L161 414 L145 560 L91 568 L48 558Z" fill="#e8a69c"/>
+<path d="M47 554 L91 568 L145 560 L163 615 L68 727 L37 722Z" fill="#94dbe3"/>
+<!-- Forested island interior over the beach-sector outlines -->
+<g clip-path="url(#interior)">
+<rect x="118" y="290" width="352" height="414" fill="url(#land)"/>
+<path d="M135 404 C179 381 204 398 238 426 C269 436 310 453 341 467 C381 500 433 530 455 606 L419 669 L299 694 L183 628 L130 557Z" fill="#456f60" opacity=".4"/>
+<path d="M172 354 C207 381 230 389 238 420 M162 486 C200 517 231 528 253 572 M270 591 C298 621 349 638 389 626 M348 344 C368 404 393 447 415 468" stroke="#e4dab2" stroke-width="11" opacity=".45" fill="none" stroke-linecap="round"/>
+<rect x="120" y="290" width="360" height="420" fill="url(#leaves)"/>
+<path d="M178 480 Q219 465 259 525 Q243 550 221 560 Q171 541 160 515Z" fill="#dbd7b3" opacity=".5"/>
+<path d="M306 561 Q351 545 384 599 Q366 632 330 621Z" fill="#e1d9b7" opacity=".36"/>
+</g>
+<g fill="none" stroke="#447a69" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M396 62 L299 327"/>
+<path d="M510 309 L370 421"/>
+<path d="M556 572 L450 574"/>
+<path d="M76 726 L164 614"/>
+<path d="M77 560 L145 560"/>
+<path d="M90 443 L120 460"/>
+<path d="M113 320 L151 344"/>
+</g>
+</g>
+<path d="M394 61 C345 46 304 62 270 85 C232 110 219 146 193 163 C166 183 157 224 141 260 C127 300 118 321 110 357 C98 399 99 441 89 477 C77 520 78 572 76 615 C75 664 65 697 76 726 C82 744 109 748 145 756 C194 776 222 792 265 807 C326 845 395 855 450 826 C499 809 539 783 559 743 C576 710 566 658 556 610 C544 559 538 512 534 468 C526 409 519 355 508 309 C496 260 471 191 445 137 C426 98 412 73 394 61Z" fill="none" stroke="#f3f5d9" stroke-width="8" stroke-linejoin="round"/>
+<path d="M394 61 C345 46 304 62 270 85 C232 110 219 146 193 163 C166 183 157 224 141 260 C127 300 118 321 110 357 C98 399 99 441 89 477 C77 520 78 572 76 615 C75 664 65 697 76 726 C82 744 109 748 145 756 C194 776 222 792 265 807 C326 845 395 855 450 826 C499 809 539 783 559 743 C576 710 566 658 556 610 C544 559 538 512 534 468 C526 409 519 355 508 309 C496 260 471 191 445 137 C426 98 412 73 394 61Z" fill="none" stroke="#18736f" stroke-width="2.5" stroke-linejoin="round"/>
+<g font-family="Outfit,Arial,sans-serif" font-weight="800" text-anchor="middle" paint-order="stroke" stroke="#fff9e8" stroke-width="5" stroke-linejoin="round" fill="#17443d">
+<text x="284" y="235" font-size="44">D</text><text x="418" y="285" font-size="44">C</text><text x="487" y="469" font-size="44">B</text><text x="321" y="745" font-size="46">A</text>
+<text x="119" y="388" font-size="31">E</text><text x="111" y="514" font-size="31">F</text><text x="113" y="649" font-size="31">G</text>
+</g>
+<g transform="translate(554 93)" font-family="Arial,sans-serif" text-anchor="middle">
+<circle r="35" fill="#103b46" stroke="#d5eee2" stroke-width="1.5" opacity=".94"/>
+<path d="M0-23 L12 11 L0 6 L-12 11Z" fill="#e7f9e6"/><path d="M0 6V20" stroke="#e7f9e6" stroke-width="2.5" stroke-linecap="round"/>
+<text y="-44" font-size="15" font-weight="800" fill="#f1fae8">N</text>
+</g>
+</svg>
