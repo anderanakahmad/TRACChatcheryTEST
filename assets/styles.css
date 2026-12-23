@@ -989,3 +989,20 @@ html[data-theme="dark"] .dialog-browse-position{color:#bbdaca}
   .dialog-browse-position{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.dialog-adjacent{transition:none}}
+
+/* V19: trim redundant visitor instructions and equalize dialog navigation buttons */
+.dialog-browse-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.dialog-browse-nav .dialog-adjacent,
+.dialog-browse-nav .dialog-adjacent:first-of-type,
+.dialog-browse-nav .dialog-adjacent:nth-of-type(3){
+  justify-self:stretch;width:100%;min-width:0;text-align:center;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.section-heading .section-symbol{display:none!important}
+.status-overview-heading{justify-content:flex-start}
+.sector-summary-body{gap:7px}
+@media(max-width:680px){
+ .dialog-browse-nav .dialog-adjacent,
+ .dialog-browse-nav .dialog-adjacent:first-of-type,
+ .dialog-browse-nav .dialog-adjacent:nth-of-type(3){min-height:44px}
+}

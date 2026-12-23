@@ -354,9 +354,6 @@ function updateSectorSelect(){
   const list=code?allNests.filter(n=>sectorMatches(n,code)):allNests;
   output('sectorSelectedTitle',code?tr('sectorHeadingLetter',{letter:code}):tr('allSectorSummary'));
   output('sectorSelectedCount',tr('sectorNestTotal',{count:numberText(list.length)}));
-  const missing=list.filter(n=>!sectorLetter(n.island_sector_found)).length;
-  output('sectorSelectedCaption',code?tr('sectorSelectedHint'):missing?
-    tr('sectorAllWithUnassigned',{n:numberText(missing)}):tr('sectorOverviewHint'));
   const kinds=new Map();
   for(const n of list)kinds.set(n.species,(kinds.get(n.species)||0)+1);
   const display=$('sectorSpeciesCounts');display.replaceChildren();
