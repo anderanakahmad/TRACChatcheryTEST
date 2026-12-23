@@ -1,5 +1,5 @@
 import { loadNests, isDemo, isLive } from './api.js';
-import { SITE } from './config.js?v=art-20261220-b';
+import { SITE } from './config.js?v=incubating-v14';
 import {translate,localizeRecordText} from './i18n.js?v=8-bm';
 import {createQrSvg} from './qr.js';
 import {daysSinceRelocation,displayPhase} from './phase.js';
