@@ -425,6 +425,22 @@ Object.assign(ms,{
   "pending": "Belum disahkan",
   "preview": "Demo sahaja · Semua rekod sarang rekaan"
 });
+Object.assign(en,{
+  quickPhaseFilter:'QUICK PHASE FILTERS',phaseFilterHint:'Choose a phase to explore its nests',choosePhase:'Filter nest records by phase',
+  journeyTimeline:'The nest journey',journeyGuide:'Estimated windows are not confirmed observations. Milestones reflect approved records.',
+  journeyRelocation:'Nest relocated',journeyEstimate:'Expected emergence window',journeyEmergence:'First emergence',
+  journeyRelease:'Hatchlings released',journeyExcavation:'Nest excavation',journeyNotObserved:'Not yet observed',
+  journeyNoRelease:'No release total recorded',journeyNotExcavated:'Not yet recorded',journeyReleasedCount:'{count} documented hatchlings',
+  journey_observed:'Recorded',journey_estimate:'Estimate only',journey_pending:'Pending observation'
+});
+Object.assign(ms,{
+  quickPhaseFilter:'PENAPIS FASA PANTAS',phaseFilterHint:'Pilih fasa untuk meneroka sarang',choosePhase:'Tapis rekod sarang mengikut fasa',
+  journeyTimeline:'Perjalanan sarang',journeyGuide:'Jangkaan masa bukan pemerhatian yang disahkan. Pencapaian berdasarkan rekod diluluskan.',
+  journeyRelocation:'Sarang dipindahkan',journeyEstimate:'Anggaran tempoh kemunculan',journeyEmergence:'Kemunculan pertama',
+  journeyRelease:'Anak penyu dilepaskan',journeyExcavation:'Penggalian sarang',journeyNotObserved:'Belum diperhatikan',
+  journeyNoRelease:'Jumlah pelepasan belum direkodkan',journeyNotExcavated:'Belum direkodkan',journeyReleasedCount:'{count} anak penyu direkodkan',
+  journey_observed:'Direkodkan',journey_estimate:'Anggaran sahaja',journey_pending:'Menunggu pemerhatian'
+});
 export const dictionaries={en,ms};
 const originalMalay={
   "North shore": "Pantai utara",

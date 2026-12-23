@@ -684,3 +684,56 @@ html[data-theme="dark"] .page-button.is-current{background:#b6e5ae;border-color:
 html[data-theme="dark"] .page-ellipsis{color:#a2c5b5}
 @media(max-width:700px){.nest-pagination{justify-content:center;padding:13px;gap:11px}.page-range{text-align:center;width:100%}.page-controls{justify-content:center}.page-button{min-height:42px;min-width:40px}}
 @media(prefers-reduced-motion:reduce){.page-button{transition:none}}
+
+/* V16a: visitor phase chips and illustrated nest journey */
+.status-overview{margin:22px 0 16px}
+.status-overview-heading{display:flex;gap:9px 18px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.status-overview-heading>.small-label{color:#398b79}
+.status-overview-heading>span:last-child{color:#66847b;font-size:12px}
+.status-quick-filters{display:flex;flex-wrap:wrap;gap:9px}
+.phase-chip{display:flex;align-items:center;gap:7px;min-height:41px;padding:8px 12px;border:1px solid #bfd8cc;border-radius:999px;background:#fdfefa;color:#24574f;font-size:12px;font-weight:750;cursor:pointer;transition:background .18s,transform .18s,border-color .18s}
+.phase-chip strong{min-width:20px;text-align:center;padding:3px 7px;border-radius:999px;background:#e4f3e8;color:#22665e;font-size:11px}
+.phase-chip:hover{border-color:#88bfa9;background:#eaf8f1;transform:translateY(-1px)}
+.phase-chip.is-active{background:#145b59;color:#eefced;border-color:#145b59}
+.phase-chip.is-active strong{background:#caecd2;color:#114941}
+.phase-chip-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#90b9ad}
+.phase-chip-emergence_soon{background:#d59c46}
+.phase-chip-awaiting_update{background:#b97b56}
+.phase-chip-emerged{background:#49a9b0}
+.phase-chip-excavated{background:#9677ae}
+.phase-chip-incubating{background:#73b99a}
+.empty-nest-art{width:115px;max-height:100px;display:block;object-fit:contain;margin:0 auto 5px;opacity:.9}
+.nest-journey{margin:22px 0 24px;padding:20px;border:1px solid #cbe1d6;border-radius:18px;background:#f4f9f4}
+.nest-journey-heading h3{margin:0 0 6px;font-size:19px;color:#184b47}
+.nest-journey-heading p{margin:0 0 17px;font-size:12px;color:#557a70;line-height:1.6}
+.journey-steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;position:relative}
+.journey-step{min-width:0;text-align:center;background:#fffefa;border:1px solid #d8e8db;border-radius:13px;padding:13px 8px 12px;display:flex;align-items:center;flex-direction:column;gap:6px}
+.journey-marker{height:61px;width:82px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.journey-marker img{max-width:100%;max-height:61px;object-fit:contain;filter:drop-shadow(0 4px 5px #164c3c19)}
+.journey-step-content{display:flex;flex-direction:column;gap:6px;align-items:center;min-width:0}
+.journey-step-label{font-size:11px;font-weight:800;color:#24574e}
+.journey-step strong{font-size:12px;font-weight:800;color:#173f42;overflow-wrap:anywhere}
+.journey-step small{font-size:10px;font-weight:760;color:#448874}
+.journey-estimate{background:#fff6e7;border-style:dashed;border-color:#d7bc7c}
+.journey-estimate small{color:#936c29}
+.journey-pending{background:#f1f3f1;border-color:#dbe2dd}
+.journey-pending img{opacity:.45;filter:grayscale(.65)}
+.journey-pending small{color:#7e9188}
+html[data-theme="dark"] .status-overview-heading>.small-label{color:#a7dabb}
+html[data-theme="dark"] .status-overview-heading>span:last-child{color:#bdd4c8}
+html[data-theme="dark"] .phase-chip{background:#183f45;border-color:#3e6567;color:#d6f2e5}
+html[data-theme="dark"] .phase-chip strong{background:#315f58;color:#eefbf2}
+html[data-theme="dark"] .phase-chip:hover{background:#2b5751;border-color:#87bda6}
+html[data-theme="dark"] .phase-chip.is-active{background:#aedfbc;border-color:#aedfbc;color:#103b39}
+html[data-theme="dark"] .phase-chip.is-active strong{background:#184b45;color:#ecf8ed}
+html[data-theme="dark"] .nest-journey{background:#15383e;border-color:#3b5c60}
+html[data-theme="dark"] .nest-journey-heading h3,html[data-theme="dark"] .journey-step-label,html[data-theme="dark"] .journey-step strong{color:#ebf9ee}
+html[data-theme="dark"] .nest-journey-heading p{color:#bad8ce}
+html[data-theme="dark"] .journey-step{background:#21474a;border-color:#406268}
+html[data-theme="dark"] .journey-estimate{background:#594a30;border-color:#8d7953}
+html[data-theme="dark"] .journey-estimate small{color:#f4dba1}
+html[data-theme="dark"] .journey-pending{background:#253b40}
+html[data-theme="dark"] .journey-step small{color:#b0dfcc}
+@media(max-width:830px){.journey-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:550px){.status-quick-filters{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;scrollbar-width:thin}.phase-chip{flex:none;scroll-snap-align:start;white-space:nowrap}.journey-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.nest-journey{padding:14px}.journey-marker{height:52px}.journey-marker img{max-height:52px}}
+@media(prefers-reduced-motion:reduce){.phase-chip{transition:none}}

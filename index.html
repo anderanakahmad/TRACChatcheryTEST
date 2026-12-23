@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="./assets/theme-boot.js"></script>
-  <link rel="stylesheet" href="./assets/styles.css?v=nest-pagination-v15">
-  <script type="module" src="./assets/app.js?v=nest-pagination-v15"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=v16a-phase-journey">
+  <script type="module" src="./assets/app.js?v=v16a-phase-journey"></script>
 </head>
 <body>
   <div class="test-mode-strip" role="status"><strong data-i18n="testTitle">FIELD-TEST DEMO · FICTIONAL DATA ONLY</strong><span data-i18n="testDescription">New nest submissions require administrator approval. Demo changes stay on the same browser; phones do not sync.</span><a href="./testing.html" data-i18n="testingGuide">How testing works</a></div>
@@ -118,6 +118,10 @@
       <div class="container">
         <div class="section-topline"><span class="small-label" data-i18n="nestsKicker">01 / THE HATCHERY</span><span class="section-topline-rule"></span><span class="small-label" data-i18n="recordsKicker">OUR NEST RECORDS</span></div>
         <div class="section-heading"><div><h2 id="nestsTitle"><span data-i18n="nestHeading1">Every nest has</span><em data-i18n="nestHeading2">a story to tell.</em></h2><p data-i18n="nestsDescription">Explore our hatchery records, see how each nest is progressing, and discover the stories behind our conservation work.</p></div><div class="section-symbol" aria-hidden="true">✳</div></div>
+        <div class="status-overview" aria-label="Choose nesting phase" data-i18n-aria-label="choosePhase">
+          <div class="status-overview-heading"><span class="small-label" data-i18n="quickPhaseFilter">QUICK PHASE FILTERS</span><span data-i18n="phaseFilterHint">Select a phase to explore nests</span></div>
+          <div id="statusQuickFilters" class="status-quick-filters" role="group" aria-label="Filter by phase" data-i18n-aria-label="choosePhase"></div>
+        </div>
         <div class="filters" role="search" aria-label="Find a turtle nest" data-i18n-aria-label="findNest">
           <label class="search-wrap"><span class="sr-only" data-i18n="searchLabel">Search by nest ID or warden</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="nestSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search nest ID or warden…" autocomplete="off"></label>
           <label class="filter-wrap"><span class="sr-only" data-i18n="filterSeason">Filter by season</span><select id="seasonFilter"><option value="" data-i18n="allSeasons">All seasons</option></select></label>
@@ -131,7 +135,7 @@
           <span id="pageRange" class="page-range" aria-live="polite"></span>
           <div id="pageControls" class="page-controls" role="group" aria-label="Choose nest page" data-i18n-aria-label="chooseNestPage"></div>
         </nav>
-        <div class="empty-state" id="emptyState" hidden><span class="empty-icon">◌</span><h3 data-i18n="noNests">No matching nests found</h3><p data-i18n="emptyHint">Try another nest ID, season, status or species.</p><button type="button" class="btn btn-dark" id="emptyClear" data-i18n="reset">Reset filters</button></div>
+        <div class="empty-state" id="emptyState" hidden><img class="empty-nest-art" src="./assets/illustrations/tracc-incubating-eggs.webp" alt="" loading="lazy"><span class="empty-icon" aria-hidden="true">◌</span><h3 data-i18n="noNests">No matching nests found</h3><p data-i18n="emptyHint">Try another nest ID, season, status or species.</p><button type="button" class="btn btn-dark" id="emptyClear" data-i18n="reset">Reset filters</button></div>
         <div class="load-error" id="loadError" hidden role="alert" data-i18n="loadError">Nest records could not be loaded. Please refresh this page or contact the hatchery team.</div>
       </div>
     </section>

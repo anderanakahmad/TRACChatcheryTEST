@@ -1,6 +1,6 @@
 import { loadNests, isDemo, isLive } from './api.js';
 import { SITE } from './config.js?v=incubating-v14';
-import {translate,localizeRecordText} from './i18n.js?v=nest-pagination-v15';
+import {translate,localizeRecordText} from './i18n.js?v=v16a-phase-journey';
 import {createQrSvg} from './qr.js';
 import {daysSinceRelocation,displayPhase} from './phase.js';
 import {initThemeToggle} from './theme.js?v=8-bm';
@@ -256,6 +256,28 @@ function renderPagination(count){
   }
   add('›',nestPage+1,nestPage===pages,false,tr('nextPage'));
 }
+function renderStatusOverview(){
+  const query=$('nestSearch').value.trim().toLowerCase();
+  const season=$('seasonFilter').value,species=$('speciesFilter').value;
+  const scoped=allNests.filter(n=>(!$('followedOnly').checked||followed.has(n.id))
+    &&(!query||`${n.id} ${n.warden_public_name??''} ${n.species} ${speciesText(n.species)} ${recordText(n.warden_public_name||'')}`.toLowerCase().includes(query))
+    &&(!season||String(seasonOf(n))===season)
+    &&(!species||n.species===species));
+  const selected=$('statusFilter').value;
+  const entries=[{phase:'',label:tr('allStatuses'),count:scoped.length},
+    ...phaseTypes.map(phase=>({phase,label:tr(phase==='emergence_soon'?'emergenceCombined':phase),
+      count:scoped.filter(n=>phase==='emergence_soon'?['emergence_soon','awaiting_update'].includes(displayPhase(n)):displayPhase(n)===phase).length}))];
+  const host=$('statusQuickFilters');host.replaceChildren();
+  for(const entry of entries){
+    const btn=document.createElement('button');btn.type='button';
+    btn.className='phase-chip'+(entry.phase===selected?' is-active':'');
+    btn.dataset.phase=entry.phase;btn.setAttribute('aria-pressed',String(entry.phase===selected));
+    const dot=document.createElement('span');dot.className='phase-chip-dot phase-chip-'+(entry.phase||'all');dot.setAttribute('aria-hidden','true');
+    const label=document.createElement('span');label.textContent=entry.label;
+    const count=document.createElement('strong');count.textContent=numberText(entry.count);
+    btn.append(dot,label,count);host.append(btn);
+  }
+}
 function renderGrid(){
   const query=$('nestSearch').value.trim().toLowerCase();
   const season=$('seasonFilter').value,status=$('statusFilter').value,species=$('speciesFilter').value;
@@ -293,6 +315,7 @@ function renderGrid(){
   $('emptyState').hidden=filtered.length>0;
   output('resultCount',`${numberText(filtered.length)} ${tr(filtered.length===1?'foundNest':'foundNests')}`);
   renderPagination(filtered.length);
+  renderStatusOverview();
 }
 function resetNestPage(){nestPage=1;renderGrid();}
 function resetFilters() { for (const id of ['nestSearch','seasonFilter','statusFilter','speciesFilter']) $(id).value=''; $('sortNests').value='latest'; $('followedOnly').checked=false; resetNestPage(); }
@@ -305,6 +328,23 @@ function setView(mode) {
   renderGrid();
 }
 function recordField(label, value) { return `<div class="detail-pair"><span class="detail-key">${safe(label)}</span><span class="detail-value">${safe(value)}</span></div>`; }
+function renderNestJourney(nest){
+  const releaseKnown=goodNum(nest.released_hatchlings);
+  const steps=[
+    {label:tr('journeyRelocation'),detail:dateText(nest.date_relocated),state:'observed',art:SITE.CARD_ART_URLS?.incubating},
+    {label:tr('journeyEstimate'),detail:estimatedLabel(nest),state:'estimate',art:SITE.CARD_ART_URLS?.emergence_soon},
+    {label:tr('journeyEmergence'),detail:nest.emergence_date?dateText(nest.emergence_date):tr('journeyNotObserved'),state:nest.emergence_date?'observed':'pending',art:SITE.CARD_ART_URLS?.emergence_soon},
+    {label:tr('journeyRelease'),detail:releaseKnown?tr('journeyReleasedCount',{count:numberText(nest.released_hatchlings)}):tr('journeyNoRelease'),state:releaseKnown?'observed':'pending',art:SITE.CARD_ART_URLS?.emerged},
+    {label:tr('journeyExcavation'),detail:nest.excavation_date?dateText(nest.excavation_date):tr('journeyNotExcavated'),state:nest.excavation_date?'observed':'pending',art:SITE.CARD_ART_URLS?.excavated}
+  ];
+  return `<section class="nest-journey" aria-labelledby="journeyHeading"><div class="nest-journey-heading">
+      <h3 id="journeyHeading">${safe(tr('journeyTimeline'))}</h3><p>${safe(tr('journeyGuide'))}</p>
+    </div><ol class="journey-steps">${steps.map((step,i)=>`<li class="journey-step journey-${step.state}">
+      <span class="journey-marker">${step.art?`<img src="${safe(step.art)}" alt="" loading="lazy">`:'✦'}</span>
+      <div class="journey-step-content"><span class="journey-step-label">${i+1} · ${safe(step.label)}</span>
+      <strong>${safe(step.detail)}</strong><small>${safe(tr('journey_'+step.state))}</small></div></li>`).join('')}
+    </ol></section>`;
+}
 function showNest(nest,updateHistory=true) {
   const progress = expectedProgress(nest);
   const time = daysSinceRelocation(nest);
@@ -318,6 +358,7 @@ function showNest(nest,updateHistory=true) {
     <div class="dialog-timeline"><div class="timeline-heading"><span>${nest.status==='incubating' ? `${tr('day')} ${time ?? '—'} ${tr('sinceRelocation')}` : tr('latestStatus')}</span><span>${estimate ? `${progress}% ${tr('estimatedTime')}` : safe(filteredStatus(phase))}</span></div>
       ${estimate ? `<div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>` : ''}
       <p class="timeline-note">${nest.status==='incubating' ? tr('timelineEstimate') : tr('timelineObserved')} ${phase==='emergence_soon'?tr('timelineSoon'):phase==='awaiting_update'?tr('timelineLate'):''}</p></div>
+    ${renderNestJourney(nest)}
     <div class="dialog-details">
       ${recordField(tr('nestId'),nest.id)}${recordField(tr('species'),speciesText(nest.species))}
       ${recordField(tr('eggsRelocated'),numberText(nest.egg_count))}${recordField(tr('responsible'),recordText(nest.warden_public_name) || tr('notPublished'))}
@@ -416,6 +457,11 @@ async function start() {
     if($('nestDialog')?.open){const id=new URL(location.href).searchParams.get('nest');const nest=allNests.find(n=>n.id===id);if(nest)showNest(nest,false);}
   });
   $('followedOnly').addEventListener('change',resetNestPage);
+  $('statusQuickFilters').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-phase]');
+    if(!button)return;
+    $('statusFilter').value=button.dataset.phase;resetNestPage();
+  });
   $('copyright').textContent = `© ${new Date().getFullYear()} TRACC · ${tr('portalName')}`;
   $('brandLogoLink').href=SITE.WEBSITE_URL;
   $('instagramLink').href=SITE.INSTAGRAM_URL;
