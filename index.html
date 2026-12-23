@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="./assets/theme-boot.js"></script>
-  <link rel="stylesheet" href="./assets/styles.css?v=trend-points-v12">
-  <script type="module" src="./assets/app.js?v=incubating-v14"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=nest-pagination-v15">
+  <script type="module" src="./assets/app.js?v=nest-pagination-v15"></script>
 </head>
 <body>
   <div class="test-mode-strip" role="status"><strong data-i18n="testTitle">FIELD-TEST DEMO · FICTIONAL DATA ONLY</strong><span data-i18n="testDescription">New nest submissions require administrator approval. Demo changes stay on the same browser; phones do not sync.</span><a href="./testing.html" data-i18n="testingGuide">How testing works</a></div>
@@ -121,12 +121,16 @@
         <div class="filters" role="search" aria-label="Find a turtle nest" data-i18n-aria-label="findNest">
           <label class="search-wrap"><span class="sr-only" data-i18n="searchLabel">Search by nest ID or warden</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="nestSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search nest ID or warden…" autocomplete="off"></label>
           <label class="filter-wrap"><span class="sr-only" data-i18n="filterSeason">Filter by season</span><select id="seasonFilter"><option value="" data-i18n="allSeasons">All seasons</option></select></label>
-          <label class="filter-wrap"><span class="sr-only" data-i18n="filterStatus">Filter by status</span><select id="statusFilter"><option value="" data-i18n="allStatuses">All statuses</option><option value="incubating" data-i18n="incubating">Incubating</option><option value="emergence_soon" data-i18n="emergence_soon">Emergence Soon</option><option value="awaiting_update" data-i18n="awaiting_update">Awaiting update</option><option value="emerged" data-i18n="emerged">Emerged</option><option value="excavated" data-i18n="excavated">Excavated</option></select></label>
+          <label class="filter-wrap"><span class="sr-only" data-i18n="filterStatus">Filter by status</span><select id="statusFilter"><option value="" data-i18n="allStatuses">All statuses</option><option value="incubating" data-i18n="incubating">Incubating</option><option value="emergence_soon" data-i18n="emergenceCombined">Emergence Soon / Awaiting Update</option><option value="awaiting_update" data-i18n="awaiting_update">Awaiting update</option><option value="emerged" data-i18n="emerged">Emerged</option><option value="excavated" data-i18n="excavated">Excavated</option></select></label>
           <label class="filter-wrap"><span class="sr-only" data-i18n="filterSpecies">Filter by species</span><select id="speciesFilter"><option value="" data-i18n="allSpecies">All species</option></select></label>
           <button class="filter-clear" id="clearFilters" type="button" data-i18n="clear">Clear filters</button>
         </div>
         <div class="result-row"><span id="resultCount" aria-live="polite" data-i18n="loadingNests">Loading nests…</span><div class="result-tools"><label class="followed-filter"><input type="checkbox" id="followedOnly"> <span data-i18n="followedOnly">Show followed nests only</span></label><label class="nest-sort"><span data-i18n="sortBy">Sort by</span> <select id="sortNests" aria-label="Sort nests" data-i18n-aria-label="sortNests"><option value="latest" data-i18n="latest">Latest relocated</option><option value="soon" data-i18n="soon">Emerging soon</option></select></label><div class="view-switch" role="group" aria-label="Nest display style" data-i18n-aria-label="viewStyle"><button type="button" id="gridView" aria-pressed="true" class="view-active" title="Grid layout" data-i18n-title="gridStyle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg><span data-i18n="grid">Grid</span></button><button type="button" id="listView" aria-pressed="false" title="List layout" data-i18n-title="listStyle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12"/><rect x="3" y="4" width="3" height="3" rx=".6"/><rect x="3" y="11" width="3" height="3" rx=".6"/><rect x="3" y="18" width="3" height="3" rx=".6"/></svg><span data-i18n="list">List</span></button></div></div></div>
-        <div class="nest-grid" id="nestGrid" aria-live="polite"></div>
+        <div class="nest-grid" id="nestGrid" aria-live="polite" tabindex="-1"></div>
+        <nav class="nest-pagination" id="nestPagination" aria-label="Nest record pages" data-i18n-aria-label="paginationNavigation" hidden>
+          <span id="pageRange" class="page-range" aria-live="polite"></span>
+          <div id="pageControls" class="page-controls" role="group" aria-label="Choose nest page" data-i18n-aria-label="chooseNestPage"></div>
+        </nav>
         <div class="empty-state" id="emptyState" hidden><span class="empty-icon">◌</span><h3 data-i18n="noNests">No matching nests found</h3><p data-i18n="emptyHint">Try another nest ID, season, status or species.</p><button type="button" class="btn btn-dark" id="emptyClear" data-i18n="reset">Reset filters</button></div>
         <div class="load-error" id="loadError" hidden role="alert" data-i18n="loadError">Nest records could not be loaded. Please refresh this page or contact the hatchery team.</div>
       </div>

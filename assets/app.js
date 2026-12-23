@@ -1,6 +1,6 @@
 import { loadNests, isDemo, isLive } from './api.js';
 import { SITE } from './config.js?v=incubating-v14';
-import {translate,localizeRecordText} from './i18n.js?v=8-bm';
+import {translate,localizeRecordText} from './i18n.js?v=nest-pagination-v15';
 import {createQrSvg} from './qr.js';
 import {daysSinceRelocation,displayPhase} from './phase.js';
 import {initThemeToggle} from './theme.js?v=8-bm';
@@ -19,6 +19,8 @@ const statusClass = (s) => phaseTypes.includes(s)?s:'incubating';
 const goodNum = (n) => n !== null && n !== undefined && n !== '' && Number.isFinite(Number(n));
 let allNests = [];
 let viewMode = 'grid';
+const NESTS_PER_PAGE=50;
+let nestPage=1;
 const readStored=(key,fallback)=>{try{return localStorage.getItem(key)||fallback;}catch{return fallback;}};
 const saveStored=(key,value)=>{try{localStorage.setItem(key,value);}catch{/* private browsing */}};
 let language = readStored('tracc_language','en')==='ms'?'ms':'en';
@@ -224,25 +226,76 @@ function fillFilters() {
     }
   }
 }
-function renderGrid() {
-  const query = $('nestSearch').value.trim().toLowerCase();
-  const season = $('seasonFilter').value, status = $('statusFilter').value, species = $('speciesFilter').value;
-  const filtered = allNests.filter(n => (!$('followedOnly').checked || followed.has(n.id)) && (!query || `${n.id} ${n.warden_public_name ?? ''} ${n.species} ${speciesText(n.species)} ${recordText(n.warden_public_name||'')}`.toLowerCase().includes(query)) && (!season || String(seasonOf(n)) === season) && (!status || displayPhase(n) === status) && (!species || n.species === species));
-  const sortMode=$('sortNests').value;
-  filtered.sort((a,b) => {
-    if(sortMode==='soon'){
-      const rank=n=>n.status==='incubating' ? (displayPhase(n)==='emergence_soon'?0:displayPhase(n)==='awaiting_update'?2:parseDate(n.expected_start)?1:2) : 3;
-      const rankDiff=rank(a)-rank(b);if(rankDiff)return rankDiff;
-      if(rank(a)<=1){const expected=n=>String(n.expected_start||n.date_relocated);const diff=expected(a).localeCompare(expected(b));if(diff)return diff;}
+function renderPagination(count){
+  const pages=Math.max(1,Math.ceil(count/NESTS_PER_PAGE));
+  nestPage=Math.min(Math.max(1,nestPage),pages);
+  const nav=$('nestPagination'),container=$('pageControls');
+  nav.hidden=pages<=1;
+  container.replaceChildren();
+  if(count===0){output('pageRange','');return;}
+  const first=(nestPage-1)*NESTS_PER_PAGE+1,last=Math.min(count,nestPage*NESTS_PER_PAGE);
+  output('pageRange',tr('showingRange',{start:numberText(first),end:numberText(last),total:numberText(count)}));
+  if(pages<=1)return;
+  function add(label,page,disabled=false,current=false,aria=''){
+    const button=document.createElement('button');
+    button.type='button';button.className='page-button'+(current?' is-current':'');
+    button.textContent=label;button.dataset.page=String(page);button.disabled=disabled;
+    button.setAttribute('aria-label',aria||tr('goToPage',{page}));
+    if(current)button.setAttribute('aria-current','page');
+    container.append(button);
+  }
+  add('‹',nestPage-1,nestPage===1,false,tr('previousPage'));
+  const available=pages<=7?Array.from({length:pages},(_,i)=>i+1):[1,2,nestPage-1,nestPage,nestPage+1,pages-1,pages].filter(n=>n>0&&n<=pages);
+  let previous=0;
+  for(const page of [...new Set(available)].sort((a,b)=>a-b)){
+    if(previous && page-previous>1){
+      const dots=document.createElement('span');dots.className='page-ellipsis';
+      dots.textContent='…';dots.setAttribute('aria-hidden','true');container.append(dots);
     }
-    return String(b.date_relocated).localeCompare(String(a.date_relocated)) || String(a.id).localeCompare(String(b.id));
-  });
-  $('nestGrid').innerHTML = filtered.map(renderCard).join('');
-  $('nestGrid').classList.toggle('list-layout',viewMode==='list');
-  $('emptyState').hidden = filtered.length !== 0;
-  output('resultCount',`${filtered.length} ${tr(filtered.length===1?'foundNest':'foundNests')}`);
+    add(String(page),page,false,page===nestPage);previous=page;
+  }
+  add('›',nestPage+1,nestPage===pages,false,tr('nextPage'));
 }
-function resetFilters() { for (const id of ['nestSearch','seasonFilter','statusFilter','speciesFilter']) $(id).value=''; $('sortNests').value='latest'; $('followedOnly').checked=false; renderGrid(); }
+function renderGrid(){
+  const query=$('nestSearch').value.trim().toLowerCase();
+  const season=$('seasonFilter').value,status=$('statusFilter').value,species=$('speciesFilter').value;
+  const filtered=allNests.filter(n=>{
+    const phase=displayPhase(n);
+    return (!$('followedOnly').checked||followed.has(n.id))
+      && (!query||`${n.id} ${n.warden_public_name??''} ${n.species} ${speciesText(n.species)} ${recordText(n.warden_public_name||'')}`.toLowerCase().includes(query))
+      && (!season||String(seasonOf(n))===season)
+      && (!status||(status==='emergence_soon'?(phase==='emergence_soon'||phase==='awaiting_update'):phase===status))
+      && (!species||n.species===species);
+  });
+  const soonSort=$('sortNests').value==='soon';
+  filtered.sort((a,b)=>{
+    if(soonSort){
+      const phaseA=displayPhase(a),phaseB=displayPhase(b);
+      const rank=phase=>phase==='awaiting_update'?0:phase==='emergence_soon'?1:phase==='incubating'?2:phase==='emerged'?3:4;
+      const difference=rank(phaseA)-rank(phaseB);
+      if(difference)return difference;
+      if(rank(phaseA)<=2){
+        const expected=n=>String(n.expected_start||n.date_relocated||'');
+        const order=phaseA==='awaiting_update'?
+          String(a.date_relocated||'').localeCompare(String(b.date_relocated||'')):
+          expected(a).localeCompare(expected(b));
+        if(order)return order;
+      }
+    }
+    return String(b.date_relocated||'').localeCompare(String(a.date_relocated||''))||
+      String(a.id||'').localeCompare(String(b.id||''));
+  });
+  const pages=Math.max(1,Math.ceil(filtered.length/NESTS_PER_PAGE));
+  nestPage=Math.min(Math.max(1,nestPage),pages);
+  const offset=(nestPage-1)*NESTS_PER_PAGE;
+  $('nestGrid').innerHTML=filtered.slice(offset,offset+NESTS_PER_PAGE).map(renderCard).join('');
+  $('nestGrid').classList.toggle('list-layout',viewMode==='list');
+  $('emptyState').hidden=filtered.length>0;
+  output('resultCount',`${numberText(filtered.length)} ${tr(filtered.length===1?'foundNest':'foundNests')}`);
+  renderPagination(filtered.length);
+}
+function resetNestPage(){nestPage=1;renderGrid();}
+function resetFilters() { for (const id of ['nestSearch','seasonFilter','statusFilter','speciesFilter']) $(id).value=''; $('sortNests').value='latest'; $('followedOnly').checked=false; resetNestPage(); }
 function setView(mode) {
   viewMode=mode;
   $('gridView').classList.toggle('view-active', mode==='grid');
@@ -362,12 +415,21 @@ async function start() {
     if(selectedSector!==null)showSector(selectedSector,false);
     if($('nestDialog')?.open){const id=new URL(location.href).searchParams.get('nest');const nest=allNests.find(n=>n.id===id);if(nest)showNest(nest,false);}
   });
-  $('followedOnly').addEventListener('change',renderGrid);
+  $('followedOnly').addEventListener('change',resetNestPage);
   $('copyright').textContent = `© ${new Date().getFullYear()} TRACC · ${tr('portalName')}`;
   $('brandLogoLink').href=SITE.WEBSITE_URL;
   $('instagramLink').href=SITE.INSTAGRAM_URL;
   $('websiteLink').href=SITE.WEBSITE_URL;
-  for (const id of ['nestSearch','seasonFilter','statusFilter','speciesFilter','sortNests']) $(id).addEventListener(id==='nestSearch'?'input':'change',renderGrid);
+  for (const id of ['nestSearch','seasonFilter','statusFilter','speciesFilter','sortNests']) $(id).addEventListener(id==='nestSearch'?'input':'change',resetNestPage);
+  $('pageControls').addEventListener('click',event=>{
+    const btn=event.target.closest('button[data-page]');
+    if(!btn||btn.disabled)return;
+    const requested=Number(btn.dataset.page);
+    if(!Number.isSafeInteger(requested)||requested===nestPage)return;
+    nestPage=requested;renderGrid();
+    $('nestGrid').focus({preventScroll:true});
+    $('nestGrid').scrollIntoView({behavior:'smooth',block:'start'});
+  });
   for (const id of ['statSeasonFilter','statSpeciesFilter']) $(id).addEventListener('change',renderStats);
   $('clearFilters').addEventListener('click',resetFilters);$('emptyClear').addEventListener('click',resetFilters);
   $('activityFeed')?.addEventListener('click',event=>{const button=event.target.closest('[data-activity-nest]');if(!button)return;const nest=allNests.find(n=>n.id===button.dataset.activityNest);if(nest)showNest(nest);});

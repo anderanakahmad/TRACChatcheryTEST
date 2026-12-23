@@ -662,3 +662,25 @@ html[data-theme="dark"] .staff-nest-state.attention-pending{color:#d5bbff}
 html[data-theme="dark"] .staff-nest-state.attention-complete{color:#aaccc2}
 html[data-theme="dark"] .staff-list-empty{color:#b2d0c7}
 @media(max-width:740px){.staff-list-tabs{max-width:100%}.admin-list-panel .staff-nest-heading{gap:9px}.staff-nest-actions{width:100%}.admin-nest-list{max-height:420px}}
+
+/* V15 - nest pagination. Same visual language in light and dark themes. */
+.nest-pagination{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding:15px 18px;border-radius:17px;border:1px solid #c8ded5;background:#f0f8f1}
+.nest-pagination[hidden]{display:none!important}
+.page-range{color:#416e65;font-size:12px;font-weight:750}
+.page-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.page-button{display:inline-flex;align-items:center;justify-content:center;min-width:37px;min-height:39px;background:#fffefa;color:#185b54;border:1px solid #bcd9cf;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.page-button:hover:not(:disabled){background:#d9f2e5;border-color:#6fad9e;transform:translateY(-1px)}
+.page-button.is-current{background:#167767;border-color:#167767;color:#fff}
+.page-button:disabled{opacity:.4;cursor:not-allowed}
+.page-button:focus-visible{outline:3px solid #e4ab57;outline-offset:2px}
+.page-ellipsis{color:#5b8277;padding:0 3px}
+#nestGrid{scroll-margin-top:100px}
+#nestGrid:focus{outline:none}
+html[data-theme="dark"] .nest-pagination{background:#163840;border-color:#345b5e}
+html[data-theme="dark"] .page-range{color:#c0dcd3}
+html[data-theme="dark"] .page-button{background:#21464b;border-color:#456f69;color:#e6faf0}
+html[data-theme="dark"] .page-button:hover:not(:disabled){background:#325e57;border-color:#88bdab}
+html[data-theme="dark"] .page-button.is-current{background:#b6e5ae;border-color:#b6e5ae;color:#093d37}
+html[data-theme="dark"] .page-ellipsis{color:#a2c5b5}
+@media(max-width:700px){.nest-pagination{justify-content:center;padding:13px;gap:11px}.page-range{text-align:center;width:100%}.page-controls{justify-content:center}.page-button{min-height:42px;min-width:40px}}
+@media(prefers-reduced-motion:reduce){.page-button{transition:none}}
