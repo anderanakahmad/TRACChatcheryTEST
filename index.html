@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="./assets/theme-boot.js"></script>
-  <link rel="stylesheet" href="./assets/styles.css?v=v18a-editorial">
-  <script type="module" src="./assets/app.js?v=v17-sector-letter-fix"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=v18b-mobile-browse">
+  <script type="module" src="./assets/app.js?v=v18b-mobile-browse"></script>
 </head>
 <body>
   <div class="test-mode-strip" role="status"><strong data-i18n="testTitle">FIELD-TEST DEMO · FICTIONAL DATA ONLY</strong><span data-i18n="testDescription">New nest submissions require administrator approval. Demo changes stay on the same browser; phones do not sync.</span><a href="./testing.html" data-i18n="testingGuide">How testing works</a></div>
@@ -211,6 +211,13 @@
     </div>
   </footer>
 
-  <dialog id="nestDialog" class="nest-dialog" aria-labelledby="dialogTitle"><div class="dialog-shell"><button class="dialog-close" id="dialogClose" type="button" aria-label="Close nest details" data-i18n-aria-label="closeDetails">×</button><div id="dialogContent"></div></div></dialog>
+  <dialog id="nestDialog" class="nest-dialog" aria-labelledby="dialogTitle"><div class="dialog-shell"><button class="dialog-close" id="dialogClose" type="button" aria-label="Close nest details" data-i18n-aria-label="closeDetails">×</button>
+  <nav class="dialog-browse-nav" id="dialogBrowseNav" aria-label="Browse nest records" data-i18n-aria-label="browseDialogLabel">
+    <button type="button" class="dialog-back" id="dialogBack" data-i18n="backToNestResults">← Back to results</button>
+    <button type="button" class="dialog-adjacent" id="dialogPrev" data-i18n="browsePrevious" disabled>← Previous</button>
+    <span class="dialog-browse-position" id="dialogBrowsePosition" aria-live="polite"></span>
+    <button type="button" class="dialog-adjacent" id="dialogNext" data-i18n="browseNext" disabled>Next →</button>
+  </nav>
+  <div id="dialogContent"></div></div></dialog>
 </body>
 </html>

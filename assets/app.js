@@ -1,6 +1,6 @@
 import { loadNests, isDemo, isLive } from './api.js';
 import { SITE } from './config.js?v=incubating-v14';
-import {translate,localizeRecordText} from './i18n.js?v=v17-sector-letter';
+import {translate,localizeRecordText} from './i18n.js?v=v18b-mobile-browse';
 import {createQrSvg} from './qr.js';
 import {daysSinceRelocation,displayPhase} from './phase.js';
 import {initThemeToggle} from './theme.js?v=8-bm';
@@ -21,6 +21,12 @@ let allNests = [];
 let viewMode = 'grid';
 const NESTS_PER_PAGE=50;
 let nestPage=1;
+let browseOrder=[];
+let openNestId=null;
+let dialogReturnElement=null;
+let dialogReturnScrollY=null;
+let dialogMoved=false;
+let dialogSkipRestore=false;
 const readStored=(key,fallback)=>{try{return localStorage.getItem(key)||fallback;}catch{return fallback;}};
 const saveStored=(key,value)=>{try{localStorage.setItem(key,value);}catch{/* private browsing */}};
 let language = readStored('tracc_language','en')==='ms'?'ms':'en';
@@ -421,6 +427,7 @@ function renderGrid(){
     return String(b.date_relocated||'').localeCompare(String(a.date_relocated||''))||
       String(a.id||'').localeCompare(String(b.id||''));
   });
+  browseOrder=filtered.map(n=>n.id);
   const pages=Math.max(1,Math.ceil(filtered.length/NESTS_PER_PAGE));
   nestPage=Math.min(Math.max(1,nestPage),pages);
   const offset=(nestPage-1)*NESTS_PER_PAGE;
@@ -460,7 +467,58 @@ function renderNestJourney(nest){
       <strong>${safe(step.detail)}</strong><small>${safe(tr('journey_'+step.state))}</small></div></li>`).join('')}
     </ol></section>`;
 }
-function showNest(nest,updateHistory=true) {
+function refreshDialogBrowse(){
+  const index=browseOrder.indexOf(openNestId);
+  const available=index>=0;
+  $('dialogPrev').disabled=!available||index===0;
+  $('dialogNext').disabled=!available||index===browseOrder.length-1;
+  output('dialogBrowsePosition',available?
+    tr('browseNestCount',{index:numberText(index+1),count:numberText(browseOrder.length)}):
+    tr('browseOutsideResults'));
+}
+function moveDialogNest(direction){
+  const currentIndex=browseOrder.indexOf(openNestId);
+  if(currentIndex<0)return;
+  const target=currentIndex+direction;
+  if(target<0||target>=browseOrder.length)return;
+  const nest=allNests.find(n=>n.id===browseOrder[target]);
+  if(!nest)return;
+  dialogMoved=true;
+  const page=Math.floor(target/NESTS_PER_PAGE)+1;
+  if(page!==nestPage){nestPage=page;renderGrid();}
+  showNest(nest,true);
+  $('nestDialog').scrollTop=0;
+}
+function dialogClosed(){
+  if(new URL(location.href).searchParams.has('nest'))
+    history.replaceState(null,'',`${location.pathname}${location.hash}`);
+  const skip=dialogSkipRestore,origin=dialogReturnElement,wasMoved=dialogMoved;
+  const scroll=dialogReturnScrollY,last=openNestId;
+  dialogSkipRestore=false;dialogReturnElement=null;dialogReturnScrollY=null;
+  dialogMoved=false;openNestId=null;
+  if(skip)return;
+  requestAnimationFrame(()=>{
+    const found=[...$('nestGrid').querySelectorAll('[data-nest]')].find(el=>el.dataset.nest===last);
+    if(wasMoved&&found){
+      found.focus({preventScroll:true});
+      found.scrollIntoView({block:'center',behavior:'auto'});
+    }else if(origin?.isConnected){
+      origin.focus({preventScroll:true});
+      if(Number.isFinite(scroll))window.scrollTo(0,scroll);
+    }else if(found){
+      found.focus({preventScroll:true});
+      if(Number.isFinite(scroll))window.scrollTo(0,scroll);
+    }else if(Number.isFinite(scroll))window.scrollTo(0,scroll);
+  });
+}
+function showNest(nest,updateHistory=true,opener=null) {
+  if(!$('nestDialog').open){
+    dialogReturnElement=opener||(document.activeElement instanceof HTMLElement&&document.activeElement!==document.body?document.activeElement:null);
+    dialogReturnScrollY=window.scrollY;
+    dialogMoved=false;
+    dialogSkipRestore=false;
+  }
+  openNestId=nest.id;
   const progress = expectedProgress(nest);
   const time = daysSinceRelocation(nest);
   const phase = displayPhase(nest);
@@ -499,6 +557,7 @@ function showNest(nest,updateHistory=true) {
     <div id="nestQrPanel" class="nest-qr-panel" hidden><strong>${tr('qrTitle')}</strong><div id="nestQrCode" class="nest-qr-code"></div><p class="qr-hint">${safe(nest.id)} · ${safe(SITE.ORGANIZATION_NAME)}</p>
       <button class="btn btn-outline" type="button" id="downloadQr">${tr('downloadQr')} · SVG</button></div>`;
   if(!$('nestDialog').open)$('nestDialog').showModal();
+  refreshDialogBrowse();
   $('shareNest').addEventListener('click',async()=>{
     const url = `${location.origin}${location.pathname}?nest=${encodeURIComponent(nest.id)}`;
     try {await navigator.clipboard.writeText(url);$('shareNest') .textContent=tr('linkCopied');} catch {prompt(tr('copyPrompt'),url);}
@@ -522,7 +581,7 @@ function showNest(nest,updateHistory=true) {
   });
   if (updateHistory) history.replaceState(null,'',`${location.pathname}?nest=${encodeURIComponent(nest.id)}${location.hash}`);
 }
-function closeNest() { $('nestDialog').close(); if (new URL(location.href).searchParams.has('nest')) history.replaceState(null,'',`${location.pathname}${location.hash}`); }
+function closeNest(restoreResults=true) { dialogSkipRestore=!restoreResults; if($('nestDialog').open)$('nestDialog').close(); }
 function renderActivity() {
   const today=currentDate();
   const events=[];
@@ -598,14 +657,17 @@ async function start() {
   $('showSectorNests').addEventListener('click',()=>$('nests').scrollIntoView({behavior:'smooth',block:'start'}));
   $('clearSectorFilter').addEventListener('click',()=>showSector('',false));
   $('clearFilters').addEventListener('click',resetFilters);$('emptyClear').addEventListener('click',resetFilters);
-  $('activityFeed')?.addEventListener('click',event=>{const button=event.target.closest('[data-activity-nest]');if(!button)return;const nest=allNests.find(n=>n.id===button.dataset.activityNest);if(nest)showNest(nest);});
-  $('dialogContent').addEventListener('click',event=>{const link=event.target.closest('[data-jump-sector]');if(!link)return;event.preventDefault();closeNest();showSector(link.dataset.jumpSector);});
+  $('activityFeed')?.addEventListener('click',event=>{const button=event.target.closest('[data-activity-nest]');if(!button)return;const nest=allNests.find(n=>n.id===button.dataset.activityNest);if(nest)showNest(nest,true,button);});
+  $('dialogContent').addEventListener('click',event=>{const link=event.target.closest('[data-jump-sector]');if(!link)return;event.preventDefault();closeNest(false);showSector(link.dataset.jumpSector);});
   $('gridView').addEventListener('click',()=>setView('grid'));
   $('listView').addEventListener('click',()=>setView('list'));
-  $('nestGrid').addEventListener('click',event=>{const button=event.target.closest('[data-nest]');if(!button)return;const nest=allNests.find(n=>n.id===button.dataset.nest);if(nest)showNest(nest);});
-  $('dialogClose').addEventListener('click',closeNest);
+  $('nestGrid').addEventListener('click',event=>{const button=event.target.closest('[data-nest]');if(!button)return;const nest=allNests.find(n=>n.id===button.dataset.nest);if(nest)showNest(nest,true,button);});
+  $('dialogClose').addEventListener('click',()=>closeNest());
+  $('dialogBack').addEventListener('click',()=>closeNest());
+  $('dialogPrev').addEventListener('click',()=>moveDialogNest(-1));
+  $('dialogNext').addEventListener('click',()=>moveDialogNest(1));
   $('nestDialog').addEventListener('click',e=>{if(e.target === $('nestDialog'))closeNest();});
-  $('nestDialog').addEventListener('close',()=>{if(new URL(location.href).searchParams.has('nest'))history.replaceState(null,'',`${location.pathname}${location.hash}`);});
+  $('nestDialog').addEventListener('close',dialogClosed);
   try {
     allNests = await loadNests();
     fillFilters();populateComparisonYears();renderSectorExplorer();renderStats();renderGrid();renderActivity();

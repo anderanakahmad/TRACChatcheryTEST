@@ -939,3 +939,53 @@ html[data-theme="dark"] .sector-info>p{color:#b8d1ca}
   .nest-card .card-meta-label{font-size:11px}
   .nest-card .card-meta-value{font-size:13px}
 }
+
+/* V18b — Unobtrusive dialog browsing without losing nest-result position. */
+.dialog-browse-nav{
+  position:sticky;top:0;z-index:6;
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:9px;margin:18px 52px 20px 0;padding:9px 11px;
+  background:#eff7f0;border:1px solid #d5e6da;border-radius:13px;
+  box-shadow:0 5px 16px rgba(7,45,41,.07);
+}
+.dialog-adjacent{
+  min-height:42px;padding:9px 11px;border:1px solid #bbd7c8;border-radius:10px;
+  color:#1d6355;background:#fffefa;font:750 12px/1.4 "DM Sans",system-ui,sans-serif;
+  cursor:pointer;white-space:nowrap;
+}
+.dialog-adjacent:first-of-type{justify-self:start}
+.dialog-adjacent:nth-of-type(3){justify-self:end}
+.dialog-adjacent:hover:not(:disabled){background:#deeee4;border-color:#83bda0}
+.dialog-adjacent:disabled{cursor:default;opacity:.4}
+.dialog-adjacent:focus-visible,.dialog-back:focus-visible{outline:3px solid #e3b365;outline-offset:2px}
+.dialog-browse-position{text-align:center;color:#587a70;font-size:11px;font-weight:800;white-space:nowrap}
+.dialog-back{display:none}
+html[data-theme="dark"] .dialog-browse-nav{background:#21434a;border-color:#406365;box-shadow:0 4px 15px rgba(0,0,0,.15)}
+html[data-theme="dark"] .dialog-adjacent{background:#174047;border-color:#47736a;color:#e3f9ea}
+html[data-theme="dark"] .dialog-adjacent:hover:not(:disabled){background:#30605b}
+html[data-theme="dark"] .dialog-browse-position{color:#bbdaca}
+@media(max-width:680px){
+  .nest-dialog{width:calc(100% - 18px);max-height:calc(100dvh - 18px);border-radius:18px}
+  .dialog-shell{padding:18px 16px 24px}
+  .dialog-close{right:13px;top:12px;width:44px;height:44px;z-index:8}
+  .dialog-browse-nav{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    margin:40px 0 15px;padding:9px 8px;gap:6px;
+    border-radius:12px;
+  }
+  .dialog-back{display:block;grid-column:1/-1;min-height:39px;text-align:left;
+    border:0;border-bottom:1px solid #c7dcd0;background:transparent;padding:4px 6px 8px;
+    color:#185c54;font:800 12px/1.3 "DM Sans",system-ui,sans-serif;cursor:pointer;
+  }
+  .dialog-adjacent{min-height:44px;padding:9px 8px;font-size:11px;max-width:100%}
+  .dialog-browse-position{font-size:10px}
+  .dialog-title{font-size:clamp(25px,7.5vw,35px);line-height:1.12}
+  .dialog-details{gap:0 14px}
+  html[data-theme="dark"] .dialog-back{border-color:#52766e;color:#d8f5e2}
+}
+@media(max-width:370px){
+  .dialog-browse-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .dialog-adjacent{font-size:10px;letter-spacing:-.015em}
+  .dialog-browse-position{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.dialog-adjacent{transition:none}}

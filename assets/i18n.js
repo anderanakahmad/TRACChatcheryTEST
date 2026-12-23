@@ -485,6 +485,16 @@ Object.assign(ms,{
  sectorAllWithUnassigned:'Termasuk {n} rekod lama tanpa kod A–G.',sectorUnassigned:'Sektor tidak dinyatakan',
  browseSectorResults:'Lihat semua rekod sarang ↗',viewSectorRecords:'Lihat sarang di sektor {letter} ↗'
 });
+Object.assign(en,{
+  browseDialogLabel:'Browse nest records',backToNestResults:'← Back to nest results',
+  browsePrevious:'← Previous',browseNext:'Next →',
+  browseNestCount:'Nest {index} of {count}',browseOutsideResults:'Outside current filters'
+});
+Object.assign(ms,{
+  browseDialogLabel:'Semak rekod sarang',backToNestResults:'← Kembali ke senarai sarang',
+  browsePrevious:'← Sebelumnya',browseNext:'Seterusnya →',
+  browseNestCount:'Sarang {index} daripada {count}',browseOutsideResults:'Di luar tapisan semasa'
+});
 export const dictionaries={en,ms};
 const originalMalay={
   "North shore": "Pantai utara",
