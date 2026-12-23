@@ -1,6 +1,6 @@
 import { loadNests, isDemo, isLive } from './api.js';
 import { SITE } from './config.js?v=incubating-v14';
-import {translate,localizeRecordText} from './i18n.js?v=v16a-phase-journey';
+import {translate,localizeRecordText} from './i18n.js?v=v16b-year-compare';
 import {createQrSvg} from './qr.js';
 import {daysSinceRelocation,displayPhase} from './phase.js';
 import {initThemeToggle} from './theme.js?v=8-bm';
@@ -203,6 +203,63 @@ function renderTrend(rows, selectedYear, selectedSpecies) {
   });
   output('trendNote',[tr('graphSpan',{n:counts.reduce((a,b)=>a+b,0),period:monthly?tr('janDec'):`${xValues[0]}–${xValues.at(-1)}`}),selectedSpecies?tr('graphFiltered',{species:speciesText(selectedSpecies)}):'',tr('graphHover')].filter(Boolean).join(' '));
 }
+function populateComparisonYears(){
+  const years=[...new Set(allNests.map(seasonOf))].filter(Number.isInteger).sort((a,b)=>a-b);
+  const recent=years.at(-1),earlier=years.at(-2)??recent;
+  for(const [id,defaultYear] of [['compareYearA',earlier],['compareYearB',recent]]){
+    const select=$(id),prior=select.value;select.replaceChildren();
+    for(const year of years){const option=document.createElement('option');option.value=String(year);option.textContent=tr('compareSeasonLabel',{year});select.append(option);}
+    if(years.includes(Number(prior)))select.value=prior;
+    else if(defaultYear!==undefined)select.value=String(defaultYear);
+  }
+}
+function renderSeasonCompare(){
+  const yearA=Number($('compareYearA').value),yearB=Number($('compareYearB').value),species=$('statSpeciesFilter').value;
+  const inYear=year=>allNests.filter(n=>seasonOf(n)===year&&(!species||n.species===species));
+  const a=countStats(inYear(yearA)),b=countStats(inYear(yearB));
+  const host=$('compareResults');host.replaceChildren();
+  for(const metric of [
+    {key:'nests',label:tr('nestsRelocated')},
+    {key:'eggs',label:tr('eggsRelocated')},
+    {key:'released',label:tr('hatchlingsReleased')}
+  ]){
+    const first=a[metric.key],second=b[metric.key],isRelease=metric.key==='released';
+    const complete=!isRelease||(a.releaseKnown===a.nests&&b.releaseKnown===b.nests);
+    const comparable=first!==null&&second!==null&&complete;
+    const box=document.createElement('article');box.className='compare-metric';
+    const heading=document.createElement('div');heading.className='compare-metric-head';
+    const label=document.createElement('h4');label.textContent=metric.label;
+    const delta=document.createElement('span');delta.className='compare-delta';
+    if(!comparable)delta.textContent=tr('compareIncomplete');
+    else if(first===0)delta.textContent=second===0?tr('compareEqual'):tr('compareFromZero');
+    else {
+      const change=100*(second-first)/first;
+      delta.textContent=(change>0?'+':'')+change.toFixed(1)+'%';
+      if(change>0)delta.classList.add('is-up');
+      if(change<0)delta.classList.add('is-down');
+    }
+    heading.append(label,delta);box.append(heading);
+    const ceiling=Math.max(1,Number(first)||0,Number(second)||0);
+    for(const [year,value,stat,last] of [[yearA,first,a,false],[yearB,second,b,true]]){
+      const row=document.createElement('div');row.className='compare-bar-row';
+      const caption=document.createElement('span');caption.className='compare-bar-label';caption.textContent=String(year);
+      const track=document.createElement('div');track.className='compare-bar-track';
+      const bar=document.createElement('span');bar.className='compare-bar-fill'+(last?' compare-bar-second':'');
+      bar.style.width=100*(Number(value)||0)/ceiling+'%';track.append(bar);
+      const total=document.createElement('span');total.className='compare-bar-value';
+      total.textContent=value===null?'—':numberText(value);
+      row.append(caption,track,total);
+      if(isRelease){
+        const coverage=document.createElement('small');coverage.className='compare-coverage';
+        coverage.textContent=tr('compareDocumented',{known:numberText(stat.releaseKnown),total:numberText(stat.nests)});
+        row.append(coverage);
+      }
+      box.append(row);
+    }
+    host.append(box);
+  }
+  $('compareDisclaimer').textContent=tr('compareCoverage')+(yearA===yearB?' '+tr('compareSameSeason'):'');
+}
 function renderStats() {
   const season=$('statSeasonFilter').value,species=$('statSpeciesFilter').value;
   const visible=allNests.filter(n=>(!season||String(seasonOf(n))===season)&&(!species||n.species===species));
@@ -214,6 +271,7 @@ function renderStats() {
   output('statFootnote',tr('statsNote',{n:numberText(visible.length),r:numberText(totals.releaseKnown)}));
   breakdownTable('speciesBreakdown',visible,'species');
   renderTrend(visible, season, species);
+  renderSeasonCompare();
   output('dataLabel',isDemo()?tr('preview'):tr(isLive()?'liveLabel':'staticLabel'));
 }
 function fillFilters() {
@@ -452,7 +510,7 @@ async function start() {
     language=language==='en'?'ms':'en';saveStored('tracc_language',language);
     applyLanguage();
     if(loadFailed){output('resultCount',tr('recordsUnavailable'));output('dataLabel',tr('dataUnavailable'));}
-    else {fillFilters();renderStats();renderGrid();renderActivity();}
+    else {fillFilters();populateComparisonYears();renderStats();renderGrid();renderActivity();}
     if(selectedSector!==null)showSector(selectedSector,false);
     if($('nestDialog')?.open){const id=new URL(location.href).searchParams.get('nest');const nest=allNests.find(n=>n.id===id);if(nest)showNest(nest,false);}
   });
@@ -477,6 +535,7 @@ async function start() {
     $('nestGrid').scrollIntoView({behavior:'smooth',block:'start'});
   });
   for (const id of ['statSeasonFilter','statSpeciesFilter']) $(id).addEventListener('change',renderStats);
+  for(const id of ['compareYearA','compareYearB'])$(id).addEventListener('change',renderSeasonCompare);
   $('clearFilters').addEventListener('click',resetFilters);$('emptyClear').addEventListener('click',resetFilters);
   $('activityFeed')?.addEventListener('click',event=>{const button=event.target.closest('[data-activity-nest]');if(!button)return;const nest=allNests.find(n=>n.id===button.dataset.activityNest);if(nest)showNest(nest);});
   $('dialogContent').addEventListener('click',event=>{const link=event.target.closest('[data-jump-sector]');if(!link)return;event.preventDefault();closeNest();showSector(link.dataset.jumpSector);});
@@ -488,7 +547,7 @@ async function start() {
   $('nestDialog').addEventListener('close',()=>{if(new URL(location.href).searchParams.has('nest'))history.replaceState(null,'',`${location.pathname}${location.hash}`);});
   try {
     allNests = await loadNests();
-    fillFilters();renderStats();renderGrid();renderActivity();
+    fillFilters();populateComparisonYears();renderStats();renderGrid();renderActivity();
     const selected = new URL(location.href).searchParams.get('nest');
     const match = allNests.find(n=>n.id===selected);
     if(match)showNest(match,false);

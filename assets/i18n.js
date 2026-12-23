@@ -441,6 +441,22 @@ Object.assign(ms,{
   journeyNoRelease:'Jumlah pelepasan belum direkodkan',journeyNotExcavated:'Belum direkodkan',journeyReleasedCount:'{count} anak penyu direkodkan',
   journey_observed:'Direkodkan',journey_estimate:'Anggaran sahaja',journey_pending:'Menunggu pemerhatian'
 });
+Object.assign(en,{
+ compareKicker:'EXPLORE THE YEARS',compareTitle:'Compare nesting seasons',
+ compareDescription:'Compare nest counts, relocated eggs and documented hatchling releases between years.',
+ compareFirstSeason:'First season',compareSecondSeason:'Second season',compareSeasonLabel:'{year} season',
+ compareIncomplete:'Partial data · no % comparison',compareEqual:'No change',compareFromZero:'New records',
+ compareCoverage:'Release totals reflect documented nest outcomes only. Percentage changes are shown only when all nests in both seasons have release records.',
+ compareSameSeason:'Choose two different seasons to compare.',compareDocumented:'{known}/{total} nests documented'
+});
+Object.assign(ms,{
+ compareKicker:'TEROKAI TAHUN',compareTitle:'Bandingkan musim peneluran',
+ compareDescription:'Bandingkan jumlah sarang, telur dipindahkan dan pelepasan anak penyu yang direkodkan.',
+ compareFirstSeason:'Musim pertama',compareSecondSeason:'Musim kedua',compareSeasonLabel:'Musim {year}',
+ compareIncomplete:'Data tidak lengkap · tiada perbandingan %',compareEqual:'Tiada perubahan',compareFromZero:'Rekod baharu',
+ compareCoverage:'Jumlah pelepasan hanya merangkumi hasil sarang yang direkodkan. Peratus perubahan dipaparkan hanya apabila semua sarang bagi kedua-dua musim mempunyai rekod pelepasan.',
+ compareSameSeason:'Pilih dua musim berbeza untuk perbandingan.',compareDocumented:'{known}/{total} sarang direkodkan'
+});
 export const dictionaries={en,ms};
 const originalMalay={
   "North shore": "Pantai utara",
